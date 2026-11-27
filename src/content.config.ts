@@ -19,6 +19,22 @@ const blog = defineCollection({
 		}),
 });
 
+const guides = defineCollection({
+	// Flat collection: nested folders are allowed and become part of the id
+	// (and therefore the /guides/<id>/ route), but there is no hierarchy.
+	loader: glob({ base: './src/content/guides', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string().trim().min(1),
+		// Manual pin; lower comes first. Unpinned guides sort newest-first.
+		order: z.number().int().optional(),
+		pubDate: z.coerce.date().optional(),
+		// Curated: only guides opted in appear in the sidebar.
+		sidebar: z.boolean().default(false),
+		updatedDate: z.coerce.date().optional(),
+	}),
+});
+
 const snippets = defineCollection({
 	loader: glob({
 		base: './src/content/snippets',
@@ -43,4 +59,4 @@ const snippetDocs = defineCollection({
 	}),
 });
 
-export const collections = { blog, snippets, snippetDocs };
+export const collections = { blog, guides, snippets, snippetDocs };

@@ -1,11 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_REPO_URL } from '../consts';
+import { sidebarGuides } from '../guides/navigation';
 import HeaderLink from './HeaderLink.astro';
 
 const snippets = (await getCollection('snippets')).sort((a, b) =>
 	a.data.title.localeCompare(b.data.title),
 );
+const guides = sidebarGuides(await getCollection('guides'));
 ---
 
 <aside class="docs-sidebar">
@@ -31,8 +33,31 @@ const snippets = (await getCollection('snippets')).sort((a, b) =>
 	</hgroup>
 	<nav aria-label="Site">
 		<ul>
+			<!--
+			<li>
+				<HeaderLink href="/guides/">Guides</HeaderLink>
+				{guides.length > 0 && (
+					<ul>
+						{guides.map((guide) => (
+							<li>
+								<HeaderLink href={`/guides/${guide.id}/`}>{guide.data.title}</HeaderLink>
+							</li>
+						))}
+					</ul>
+				)}
+			</li>
+			-->
 			<li>
 				<HeaderLink href="/snippets/">Snippets (Alpha)</HeaderLink>
+				{snippets.length > 0 && (
+					<ul>
+						{snippets.map((snippet) => (
+							<li>
+								<HeaderLink href={`/snippets/${snippet.id}/`}>{snippet.data.title}</HeaderLink>
+							</li>
+						))}
+					</ul>
+				)}
 			</li>
 			<!--
 			<li>
@@ -44,15 +69,4 @@ const snippets = (await getCollection('snippets')).sort((a, b) =>
 			-->
 		</ul>
 	</nav>
-	{snippets.length > 0 && (
-		<nav aria-label="Snippets">
-			<ul>
-				{snippets.map((snippet) => (
-					<li>
-						<HeaderLink href={`/snippets/${snippet.id}/`}>{snippet.data.title}</HeaderLink>
-					</li>
-				))}
-			</ul>
-		</nav>
-	)}
 </aside>

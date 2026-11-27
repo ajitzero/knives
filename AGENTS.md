@@ -31,7 +31,8 @@ An Astro site of Blades-based snippets, itself built and styled with Blades. The
 ## Content collections
 
 - Snippets live in a **`snippets`** content collection (`src/content/snippets/`, registered in `src/content.config.ts`). Each snippet must be individually navigable **and** appear in a general index of all snippets.
-- Ignore the `blog` collection — a starter leftover, outside this project's direction.
+- Guides live in a **`guides`** content collection (`src/content/guides/`, registered in `src/content.config.ts`). Routes are `/guides/` (the ordered index) and `/guides/<id>/`. The collection is flat, but nested folders are allowed and become part of the id. Guides can be pinned with `order` in frontmatter (lower first); otherwise they sort newest-first by `pubDate`. Only guides with `sidebar: true` appear in the sidebar, nested under the Guides link; the index lists every guide in the same order.
+- Ignore the `blog` collection — a starter example of Markdown/MDX options, outside this project's direction; do not modify it.
 
 ## Commands
 

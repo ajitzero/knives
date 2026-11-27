@@ -214,8 +214,7 @@ aside.docs-sidebar {
 		text-decoration: none;
 
 		&:hover {
-			background-color: color-mix(in srgb, var(--pico-muted-border-color) 0%, transparent);
-			color: var(--pico-color);
+			background-color: color-mix(in srgb, var(--pico-muted-border-color) 10%, transparent);
 			text-decoration: none;
 		}
 
@@ -255,24 +254,28 @@ aside.docs-sidebar {
 			flex: initial;
 
 			& + li {
-				margin-top: 0.125rem;
+				margin-top: 0.5rem;
 			}
 		}
 	}
 }
 
-/* Full snippet list: belongs to the Snippets index link above it, and only
-   fits the layout once the sidebar becomes its own column. */
-.docs-sidebar > nav[aria-label='Snippets'] {
+/* Guide and snippet lists are nested under their index links. They only fit
+   the layout once the sidebar becomes its own column; on mobile the index
+   links themselves are the navigation. */
+.docs-sidebar > nav > ul > li > ul {
 	display: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
 @media (min-width: 1100px) {
-	.docs-sidebar > nav[aria-label='Snippets'] {
+	.docs-sidebar > nav > ul > li > ul {
 		display: block;
 		margin-top: 0.25rem;
 
-		> ul > li > a {
+		> li > a {
 			padding-inline-start: 1.25rem;
 			font-size: 0.9em;
 		}

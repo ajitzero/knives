@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { sortGuides } from '../../guides/navigation';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const guides = sortGuides(await getCollection('guides'));
+---
+
+<BaseLayout title={`Guides | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+	<main>
+		<hgroup>
+			<h2 id="guides">Guides</h2>
+			<p>
+				{guides.length} {guides.length === 1 ? 'guide' : 'guides'}.
+			</p>
+		</hgroup>
+
+		{guides.length > 0 ? (
+			<ul>
+				{guides.map((guide) => (
+					<li>
+						<article>
+							<hgroup>
+								<h3>
+									<a href={`/guides/${guide.id}/`}>{guide.data.title}</a>
+								</h3>
+							</hgroup>
+							<p>{guide.data.description}</p>
+						</article>
+					</li>
+				))}
+			</ul>
+		) : (
+			<p>No guides yet.</p>
+		)}
+	</main>
+</BaseLayout>

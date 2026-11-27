@@ -1,0 +1,34 @@
+---
+import FormattedDate from '../components/FormattedDate.astro';
+import { SITE_TITLE } from '../consts';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	updatedDate?: Date;
+}
+
+const { title, description, updatedDate } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ${SITE_TITLE}`} description={description}>
+	<main>
+		<article>
+			<header>
+				<hgroup>
+					<h2>{title}</h2>
+					<p>{description}</p>
+				</hgroup>
+				{updatedDate && (
+					<p>
+						<small>
+							Last updated on <FormattedDate date={updatedDate} />
+						</small>
+					</p>
+				)}
+			</header>
+			<slot />
+		</article>
+	</main>
+</BaseLayout>

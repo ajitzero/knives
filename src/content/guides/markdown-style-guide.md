@@ -1,8 +1,8 @@
 ---
-title: 'Markdown Style Guide'
-description: 'Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.'
+title: 'Markdown Reference'
+description: 'A sample of the Markdown syntax supported when writing guides.'
 pubDate: 'Jun 19 2024'
-heroImage: '../../assets/blog-placeholder-1.jpg'
+sidebar: true
 ---
 
 Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.
@@ -28,6 +28,32 @@ The following HTML `<h1>`—`<h6>` elements represent six levels of section head
 Xerum, quo qui aut unt expliquam qui dolut labo. Aque venitatiusda cum, voluptionse latur sitiae dolessi aut parist aut dollo enim qui voluptate ma dolestendit peritin re plis aut quas inctum laceat est volestemque commosa as cus endigna tectur, offic to cor sequas etum rerum idem sintibus eiur? Quianimin porecus evelectur, cum que nis nust voloribus ratem aut omnimi, sitatur? Quiatem. Nam, omnis sum am facea corem alique molestrunt et eos evelece arcillit ut aut eos eos nus, sin conecerem erum fuga. Ri oditatquam, ad quibus unda veliamenimin cusam et facea ipsamus es exerum sitate dolores editium rerore eost, temped molorro ratiae volorro te reribus dolorer sperchicium faceata tiustia prat.
 
 Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sapicia is sinveli squiatum, core et que aut hariosam ex eat.
+
+## Text Formatting
+
+### Syntax
+
+```markdown
+**Bold text**, _italic text_, ~~strikethrough text~~, and `inline code`.
+
+[Link text](https://astro.build)
+
+---
+
+- [x] Completed task
+- [ ] Pending task
+```
+
+### Output
+
+**Bold text**, _italic text_, ~~strikethrough text~~, and `inline code`.
+
+[Link text](https://astro.build)
+
+---
+
+- [x] Completed task
+- [ ] Pending task
 
 ## Images
 
