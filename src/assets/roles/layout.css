@@ -224,6 +224,15 @@ aside.docs-sidebar {
 			font-weight: 600;
 			text-decoration: none;
 		}
+
+		/* Rows carrying a stage badge keep the label at the start and the badge
+		   at the inline end. */
+		&:has(.docs-stage-badge) {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: calc(var(--pico-spacing) * 0.5);
+		}
 	}
 }
 

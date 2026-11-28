@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { snippetTagSchema } from './snippets/tags';
+import { snippetStageSchema } from './snippets/stages';
 import { snippetVariantSchema } from './snippets/variants';
 
 const blog = defineCollection({
@@ -44,7 +45,7 @@ const snippets = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string().trim().min(1),
-		stage: z.string(),
+		stage: snippetStageSchema,
 		tag: z.array(snippetTagSchema),
 		size: z.number().min(1).optional(),
 		placeItems: z.string().optional(),

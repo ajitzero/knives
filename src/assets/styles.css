@@ -11,6 +11,7 @@
 @import './roles/code.css';
 @import './roles/tasks-list.css';
 @import './roles/typography.css';
+@import './roles/stage.css';
 
 :where([data-unstyled], [data-unstyled] *),
 :where([data-unstyled] *)::before,

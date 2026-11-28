@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_REPO_URL } from '../consts';
 import { sidebarGuides } from '../guides/navigation';
+import { snippetStages } from '../snippets/stages';
 import HeaderLink from './HeaderLink.astro';
 
 const snippets = (await getCollection('snippets')).sort((a, b) =>
@@ -48,14 +49,21 @@ const guides = sidebarGuides(await getCollection('guides'));
 			</li>
 			-->
 			<li>
-				<HeaderLink href="/snippets/">Snippets (Alpha)</HeaderLink>
+				<HeaderLink href="/snippets/">Snippets</HeaderLink>
 				{snippets.length > 0 && (
 					<ul>
-						{snippets.map((snippet) => (
-							<li>
-								<HeaderLink href={`/snippets/${snippet.id}/`}>{snippet.data.title}</HeaderLink>
-							</li>
-						))}
+						{snippets.map((snippet) => {
+							const badge = snippetStages[snippet.data.stage].badge;
+
+							return (
+								<li>
+									<HeaderLink href={`/snippets/${snippet.id}/`}>
+										{snippet.data.title}
+										{badge && <span class="docs-stage-badge">{badge.label}</span>}
+									</HeaderLink>
+								</li>
+							);
+						})}
 					</ul>
 				)}
 			</li>
