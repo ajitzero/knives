@@ -1,0 +1,184 @@
+@layer snippets.select.demo {
+	/**
+	 * Jump "@layer snippets.select" to skip demo-specific styles.
+	 */
+
+	/* Demo-only: two examples side by side once there is room, stacked on
+	   narrow screens; equal-height fields. In a page the layout comes from the
+	   surrounding markup. */
+	[data-select-demo] {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--pico-spacing) * 14)), 1fr));
+		gap: calc(var(--pico-spacing) * 2);
+		width: 100%;
+		max-inline-size: calc(var(--pico-spacing) * 40);
+
+		/* Stay centered but shifted a touch up, reserving a little extra space
+		   below so the picker opens downwards instead of flipping above. */
+		margin-block-end: calc(var(--pico-spacing) * 4);
+	}
+
+	[data-select-field] {
+		display: flex;
+		flex-direction: column;
+
+		/* Keep the select on one line at the bottom of equal-height fields. */
+		> select {
+			margin-block-start: auto;
+			margin-block-end: 0;
+		}
+	}
+}
+
+@layer snippets.select {
+	/* Customizable select: the opt-in is required on both the field and the
+	   picker. Browsers without it keep the classic Blades select. */
+	@supports (appearance: base-select) {
+		select,
+		::picker(select) {
+			appearance: base-select;
+		}
+
+		/* Blades paints the arrow as a background image and reserves room for
+		   it; the picker icon replaces both. */
+		select {
+			background-image: none;
+			padding-inline-end: var(--pico-form-element-spacing-horizontal);
+		}
+
+		/* The select's button is a real <button>, so it arrives with Blades'
+		   fill, border and focus ring. Inside the select it only carries the
+		   layout; the select itself is the control. */
+		select > button {
+			display: flex;
+			align-items: center;
+			gap: var(--knives-menu-gap);
+			width: 100%;
+			margin: 0;
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+			color: inherit;
+			font: inherit;
+			text-align: start;
+			cursor: inherit;
+		}
+
+		/* The cloned selection is a flex row itself: centre an icon against
+		   its label, with knives' menu gap between any number of children. */
+		selectedcontent {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--knives-menu-gap);
+		}
+
+		/* The browser draws a solid triangle from the icon's default content.
+		   Empty it, then mask Blades' own chevron in its place: the token is a
+		   stroked SVG, so masking keeps the shape while `currentColor` carries
+		   the theme, hover and open states. */
+		select::picker-icon {
+			content: '';
+			margin-inline-start: auto;
+			align-self: center;
+			inline-size: 1rem;
+			block-size: 1rem;
+			background-color: currentColor;
+			color: var(--pico-muted-color);
+			mask-image: var(--pico-icon-chevron);
+			mask-position: center;
+			mask-repeat: no-repeat;
+			mask-size: 1rem;
+			transition: color var(--pico-transition);
+		}
+
+		select:is(:hover, :open)::picker-icon {
+			color: var(--pico-form-element-color);
+		}
+
+		/* The picker is a popover, so the dropdown tokens give it the same
+		   surface, border and shadow as Blades' menus. */
+		::picker(select) {
+			border: var(--pico-border-width) solid var(--pico-dropdown-border-color);
+			border-radius: var(--pico-border-radius);
+			background-color: var(--pico-dropdown-background-color);
+			box-shadow: var(--pico-dropdown-box-shadow);
+			color: var(--pico-dropdown-color);
+			padding: calc(var(--pico-spacing) * 0.25);
+			opacity: 0;
+			transition:
+				opacity var(--pico-transition),
+				overlay var(--pico-transition) allow-discrete,
+				display var(--pico-transition) allow-discrete;
+		}
+
+		select:open::picker(select) {
+			opacity: 1;
+		}
+
+		@starting-style {
+			select:open::picker(select) {
+				opacity: 0;
+			}
+		}
+
+		/* Option rows take the form's spacing and the dropdown's text colour. */
+		option {
+			padding: calc(var(--pico-form-element-spacing-vertical) * 0.5)
+				var(--pico-form-element-spacing-horizontal);
+			border-radius: var(--pico-border-radius);
+			background-color: transparent;
+			color: var(--pico-dropdown-color);
+			transition: background-color var(--pico-transition);
+		}
+
+		/* The chosen row is tinted like a selected form value. */
+		option:checked {
+			background-color: var(--pico-form-element-selected-background-color);
+			color: var(--pico-form-element-color);
+		}
+
+		/* Pointer and keyboard highlight the same row. */
+		option:is(:hover, :focus) {
+			background-color: var(--pico-dropdown-hover-background-color);
+		}
+
+		/* Keyboard focus lands on a row, not the field: give it the field's
+		   focus colour instead of the browser default ring. */
+		option:focus-visible {
+			outline: var(--pico-outline-width) solid var(--pico-form-element-focus-color);
+			outline-offset: calc(var(--pico-border-width) * -1);
+		}
+
+		/* Keep the native checkmark, repainted with the selection colour. */
+		option::checkmark {
+			color: var(--pico-primary);
+		}
+
+		/* Options can carry markup. Size icons like text, both in the row and
+		   in the clone `<selectedcontent>` places in the closed field. */
+		option svg,
+		selectedcontent svg {
+			inline-size: var(--knives-icon-size, 1rem);
+			block-size: var(--knives-icon-size, 1rem);
+			flex: none;
+		}
+	}
+
+	/* Icons variant: no checkmark ever; selection reads from the row
+	   background. `data-select-icons` marks the field. */
+	[data-select-icons] option::checkmark {
+		display: none;
+	}
+
+	/* Popover-style icons: a dim muted colour at rest, taking the label's
+	   colour when the row is interacted with or selected. */
+	[data-select-icons] option svg {
+		color: var(--pico-muted-color);
+	}
+
+	[data-select-icons] option:is(:hover, :focus, :checked) svg {
+		color: inherit;
+	}
+}
