@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection, getEntry, render } from 'astro:content';
 import DocsDemoPreview from '../../components/DocsDemoPreview.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { snippetStages } from '../../snippets/stages';
 import { getSnippetSources } from '../../snippets/sources';
 import { SITE_TITLE } from '../../consts';
 
@@ -32,6 +33,7 @@ type Props = {
 
 const { snippet, sources, previous, next } = Astro.props;
 const { Content } = await render(snippet);
+const stage = snippetStages[snippet.data.stage];
 const variantMode = !sources.legacy;
 
 const variantDocs = new Map<string, Awaited<ReturnType<typeof render>>['Content']>();
@@ -51,7 +53,13 @@ for (const variant of sources.variants) {
 	<main>
 		<hgroup>
 			<h2 id={snippet.id}>{snippet.data.title}</h2>
-			<p>{snippet.data.stage.toUpperCase()}</p>
+			<p
+				class="docs-stage"
+				data-tooltip={stage.tooltip}
+				data-placement={stage.tooltip ? 'right' : undefined}
+			>
+				{stage.label.toUpperCase()}
+			</p>
 		</hgroup>
 		<p>{snippet.data.description}</p>
 
