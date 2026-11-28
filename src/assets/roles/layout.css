@@ -263,7 +263,7 @@ aside.docs-sidebar {
 			flex: initial;
 
 			& + li {
-				margin-top: 0.5rem;
+				margin-top: calc(var(--pico-spacing) * 0.1);
 			}
 		}
 	}
@@ -283,6 +283,15 @@ aside.docs-sidebar {
 	.docs-sidebar > nav > ul > li > ul {
 		display: block;
 		margin-top: 0.25rem;
+
+		> li + li {
+			margin-top: calc(var(--pico-spacing) * 0.1);
+		}
+
+		/* Blades' `aside li` nav padding would dominate the gap; trim it too. */
+		> li {
+			padding-block: calc(var(--pico-nav-element-spacing-vertical) * 0.1);
+		}
 
 		> li > a {
 			padding-inline-start: 1.25rem;

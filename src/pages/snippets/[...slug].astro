@@ -53,13 +53,15 @@ for (const variant of sources.variants) {
 	<main>
 		<hgroup>
 			<h2 id={snippet.id}>{snippet.data.title}</h2>
-			<p
-				class="docs-stage"
-				data-tooltip={stage.tooltip}
-				data-placement={stage.tooltip ? 'right' : undefined}
-			>
-				{stage.label.toUpperCase()}
-			</p>
+			{snippet.data.stage !== 'stable' && (
+				<p
+					class="docs-stage"
+					data-tooltip={stage.tooltip}
+					data-placement={stage.tooltip ? 'right' : undefined}
+				>
+					{stage.label.toUpperCase()}
+				</p>
+			)}
 		</hgroup>
 		<p>{snippet.data.description}</p>
 

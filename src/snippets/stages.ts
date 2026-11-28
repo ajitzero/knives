@@ -21,18 +21,18 @@ export interface SnippetStageMeta {
 export const snippetStages: Record<SnippetStage, SnippetStageMeta> = {
 	alpha: {
 		label: 'Alpha',
+		badge: {
+			label: 'Alpha',
+		},
 	},
 	'not baseline': {
 		label: 'Not Baseline',
 		tooltip: 'Not baseline in all major browsers.',
 		badge: {
-			label: 'Experimental',
+			label: 'Progressive',
 		},
 	},
 	stable: {
 		label: 'Stable',
-		badge: {
-			label: 'Stable',
-		},
 	},
 };
