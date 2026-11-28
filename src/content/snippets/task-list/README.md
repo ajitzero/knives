@@ -17,6 +17,6 @@ tag:
 
 ### Notes
 
-- The checkboxes are `disabled`, so the list is read-only and the browser does not expect a form around it.
+- The checkboxes are `disabled`, so the list is read-only and the browser does not expect a form around it. `disabled` is what Astro/GFM emits for markdown task lists and keeps the list non-interactive, but it is **not** what drives the styling: the CSS matches `input[type="checkbox"]`, so a checkbox styled this way renders the same with or without `disabled`. `disabled` only affects interaction, which is only relevant for read-only output (Astro-generated or markdown-driven lists); drop it if you want to let users toggle tasks.
 - Task lists reserve one marker gutter per level. List items that start with a disabled checkbox drop their marker and are pulled back into that gutter, so the checkbox takes the bullet's place. Regular list items keep their bullets.
 - The optional `snippet.md` source shows the equivalent Markdown task list.
