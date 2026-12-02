@@ -11,6 +11,17 @@
 		</select>
 	</div>
 
+	<!-- Disabled variant: the whole select is disabled, not its options. -->
+	<div data-select-field>
+		<label for="theme-disabled">Default Select (disabled)</label>
+		<select id="theme-disabled" name="theme-disabled" disabled>
+			<option value="">Select one value</option>
+			<option value="system">System</option>
+			<option value="light">Light</option>
+			<option value="dark" selected>Dark</option>
+		</select>
+	</div>
+
 	<!-- Advanced select from MDN: optgroups and <hr> separators in the picker. -->
 	<div data-select-field>
 		<label for="hr-select">Default Select with <code>optgroup</code> tag</label>
