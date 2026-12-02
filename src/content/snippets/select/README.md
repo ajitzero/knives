@@ -2,7 +2,7 @@
 title: Select
 description: A native select styled with Pico tokens - the field keeps Blades' form styling in every browser, and the drop-down is restyled where customizable select is supported.
 stage: 'not baseline'
-size: 22
+size: 26
 placeItems: 'center'
 tag:
   - input
@@ -20,6 +20,7 @@ tag:
 - A `<button>` with `<selectedcontent>` as the select's first child is a progressive enhancement: it controls the closed display and lets the chosen option's markup show in the field. Omit it and supporting browsers render the same display and arrow automatically.
 - Options may hold inline markup, e.g. an `svg` icon; browsers without support show the option's text.
 - `[data-select-icons]` on the field drops the checkmark, so selection reads from the row background, and dims option icons until hover, focus or selection.
+- A disabled option, such as a placeholder, is muted and never takes the hover highlight.
 - Options reuse the form spacing and dropdown surface tokens, so they follow the site theme with no setup. The one token worth knowing is the arrow: `--pico-icon-chevron` is masked over `currentColor`, so theme, hover and open states tint it without editing the SVG.
 
 ## Notes

@@ -139,14 +139,20 @@
 			color: var(--pico-form-element-color);
 		}
 
+		/* A disabled row still shows its selected background, but reads as
+		   muted and never takes the hover highlight. */
+		option:disabled {
+			color: var(--pico-muted-color);
+		}
+
 		/* Pointer and keyboard highlight the same row. */
-		option:is(:hover, :focus) {
+		option:not(:disabled):is(:hover, :focus) {
 			background-color: var(--pico-dropdown-hover-background-color);
 		}
 
 		/* Keyboard focus lands on a row, not the field: give it the field's
 		   focus colour instead of the browser default ring. */
-		option:focus-visible {
+		option:not(:disabled):focus-visible {
 			outline: var(--pico-outline-width) solid var(--pico-form-element-focus-color);
 			outline-offset: calc(var(--pico-border-width) * -1);
 		}
@@ -178,7 +184,8 @@
 		color: var(--pico-muted-color);
 	}
 
-	[data-select-icons] option:is(:hover, :focus, :checked) svg {
+	[data-select-icons] option:checked svg,
+	[data-select-icons] option:not(:disabled):is(:hover, :focus) svg {
 		color: inherit;
 	}
 }
