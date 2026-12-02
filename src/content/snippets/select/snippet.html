@@ -13,7 +13,7 @@
 
 	<!-- Disabled variant: the whole select is disabled, not its options. -->
 	<div data-select-field>
-		<label for="theme-disabled">Default Select (disabled)</label>
+		<label for="theme-disabled">Disabled Select</label>
 		<select id="theme-disabled" name="theme-disabled" disabled>
 			<option value="">Select one value</option>
 			<option value="system">System</option>
@@ -24,9 +24,9 @@
 
 	<!-- Advanced select from MDN: optgroups and <hr> separators in the picker. -->
 	<div data-select-field>
-		<label for="hr-select">Default Select with <code>optgroup</code> tag</label>
+		<label for="hr-select">Select with <code>optgroup</code> tag</label>
 		<select id="hr-select" name="foods">
-			<option value="">Choose a food</option>
+			<option value="" disabled>Choose a food</option>
 			<hr />
 			<optgroup label="Fruit">
 				<option value="apple" selected>Apples</option>
@@ -53,6 +53,18 @@
 				<option value="salmon">Salmon</option>
 				<option value="turbot">Turbot</option>
 			</optgroup>
+		</select>
+	</div>
+
+	<!-- Multiple select: the `multiple` attribute with size="1" keeps the
+	     control one row tall. -->
+	<div data-select-field>
+		<label for="fruit-multiple">Multi-select with <code>size="1"</code></label>
+		<select id="fruit-multiple" name="fruits" multiple size="1">
+			<option value="apple" selected>Apples</option>
+			<option value="banana">Bananas</option>
+			<option value="cherry">Cherries</option>
+			<option value="damson">Damsons</option>
 		</select>
 	</div>
 
