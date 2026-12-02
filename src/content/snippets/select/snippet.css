@@ -82,14 +82,14 @@
 			content: '';
 			margin-inline-start: auto;
 			align-self: center;
-			inline-size: 1rem;
-			block-size: 1rem;
+			inline-size: var(--knives-icon-size, 1rem);
+			block-size: var(--knives-icon-size, 1rem);
 			background-color: currentColor;
 			color: var(--pico-muted-color);
 			mask-image: var(--pico-icon-chevron);
 			mask-position: center;
 			mask-repeat: no-repeat;
-			mask-size: 1rem;
+			mask-size: var(--knives-icon-size, 1rem);
 			transition: color var(--pico-transition);
 		}
 
