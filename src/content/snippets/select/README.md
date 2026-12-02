@@ -19,7 +19,7 @@ tag:
 
 - A `<button>` with `<selectedcontent>` as the select's first child is a progressive enhancement: it controls the closed display and lets the chosen option's markup show in the field. Omit it and supporting browsers render the same display and arrow automatically.
 - Options may hold inline markup, e.g. an `svg` icon; browsers without support show the option's text.
-- `[data-select-icons]` on the field drops the checkmark, so selection reads from the row background, and dims option icons until hover, focus or selection.
+- `[data-select-icons]` on the field drops the checkmark, so selection reads from the row background, and dims option icons until hover, focus or selection. When any option has an icon, icon-less rows and the closed `selectedcontent` reserve the icon column, so labels line up.
 - A disabled option, such as a placeholder, is muted and never takes the hover highlight.
 - Options reuse the form spacing and dropdown surface tokens, so they follow the site theme with no setup. The one token worth knowing is the arrow: `--pico-icon-chevron` is masked over `currentColor`, so theme, hover and open states tint it without editing the SVG.
 

@@ -125,6 +125,9 @@
 
 		/* Option rows take the form's spacing and the dropdown's text colour. */
 		option {
+			display: flex;
+			align-items: center;
+			gap: var(--knives-menu-gap);
 			padding: calc(var(--pico-form-element-spacing-vertical) * 0.5)
 				var(--pico-form-element-spacing-horizontal);
 			border-radius: var(--pico-border-radius);
@@ -169,6 +172,20 @@
 			inline-size: var(--knives-icon-size, 1rem);
 			block-size: var(--knives-icon-size, 1rem);
 			flex: none;
+		}
+
+		/* Icon support: when any option has an icon, rows without one reserve
+		   the icon column so their labels line up. Same idea as the popover
+		   menu: no icons anywhere means no reserved space. */
+		select:has(option svg) option:not(:has(svg)) {
+			padding-inline-start: calc(
+				var(--pico-form-element-spacing-horizontal) + var(--knives-icon-size, 1rem) +
+					var(--knives-menu-gap)
+			);
+		}
+
+		select:has(option svg) selectedcontent:not(:has(svg)) {
+			padding-inline-start: calc(var(--knives-icon-size, 1rem) + var(--knives-menu-gap));
 		}
 	}
 
