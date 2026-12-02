@@ -1,6 +1,6 @@
 ---
 title: Select
-description: A native select whose drop-down is styled with CSS - the field keeps Blades' form styling, and the picker, options, checkmark and arrow take Pico's tokens.
+description: A native select styled with Pico tokens - the field keeps Blades' form styling in every browser, and the drop-down is restyled where customizable select is supported.
 stage: 'not baseline'
 size: 22
 placeItems: 'center'
@@ -8,33 +8,23 @@ tag:
   - input
 ---
 
-## Structure
+## Supported
 
-- Use a plain `<select>` with a `<label>`, exactly as before. Nothing is replaced by a custom widget.
-- Put a `<button>` as the select's first child, with `<selectedcontent>` inside it. The button is what the closed select shows, and `selectedcontent` holds a clone of the chosen option's content.
-- Everything after the button is the drop-down picker. Options can now hold markup, not just text.
-- Opt in by setting `appearance: base-select` on both the `select` and `::picker(select)`.
-- Browsers without support ignore the button and render the classic Blades select, chevron and all, so the markup needs no fallback branch.
-- The field keeps Blades' form styling: border, surface, spacing, focus ring and the `:invalid` state all still come from the framework. Only the internals and the picker are restyled.
+- Plain `<select>` + `<option>` markup works in every browser, with no wrapper, class or extra attribute.
+- The field gets Blades' form styling everywhere: font, colours, height, padding, width, radius, focus ring and `:invalid` state.
+- Where customizable select is supported (Chromium 135+, Safari 27+), the drop-down is restyled too: surface, option rows, highlight, checkmark and arrow.
+- Elsewhere (Firefox today) the field keeps that styling and the drop-down is the browser's native list, which CSS cannot style. The markup stays the same.
 
-### Optional
+## Optional
 
-#### Tokens
-
-- The picker reuses Blades' dropdown tokens, so it matches the site's menus: `--pico-dropdown-background-color`, `--pico-dropdown-border-color`, `--pico-dropdown-box-shadow`, `--pico-dropdown-color` and `--pico-dropdown-hover-background-color`.
-- Options use `--pico-form-element-spacing-vertical` and `-horizontal` for their padding, and `--pico-form-element-selected-background-color` for the chosen row.
-- The arrow reuses Blades' own chevron token, `--pico-icon-chevron`, masked over a `currentColor` fill so it can be tinted instead of painted by the SVG's fixed stroke. The checkmark takes `--pico-primary`.
-
-#### Picker states
-
-- The arrow takes `--pico-muted-color` at rest and the field's text colour on hover and while open. It is not rotated: only its colour changes.
-- `:open` on the `select` fades the picker in with a `@starting-style` transition, the same pattern Blades uses for popovers.
-- `option:hover` and `option:focus` use the dropdown hover colour, so keyboard and pointer highlight the same row.
-- `option:focus-visible` repaints the row's focus ring with the field's focus colour, so keyboard focus matches the ring on the select.
-- `option:checked` keeps the native `::checkmark`, repainted with the primary colour. Set `[data-select-icons]` on the field to drop the checkmark and rely on the row background; options can then carry their own markup, e.g. an inline `svg` icon.
+- A `<button>` with `<selectedcontent>` as the select's first child is a progressive enhancement: it controls the closed display and lets the chosen option's markup show in the field. Omit it and supporting browsers render the same display and arrow automatically.
+- Options may hold inline markup, e.g. an `svg` icon; browsers without support show the option's text.
+- `[data-select-icons]` on the field drops the checkmark, so selection reads from the row background, and dims option icons until hover, focus or selection.
+- Options reuse the form spacing and dropdown surface tokens, so they follow the site theme with no setup. The one token worth knowing is the arrow: `--pico-icon-chevron` is masked over `currentColor`, so theme, hover and open states tint it without editing the SVG.
 
 ## Notes
 
-- Customizable select is not Baseline yet: Chromium 135+ and Safari 27+ support it, and Firefox has it behind a flag. Elsewhere the classic field renders instead.
-- The picker is a popover in the top layer, so the page's element selectors never match it. It is styled through `::picker(select)`, and it inherits the custom properties from the select.
-- Demo-only: two examples in a responsive grid, stacked on narrow screens and side-by-side at equal height once there is room; the second shows the no-checkmark icons variant. In a real layout the grid comes from the surrounding column.
+- The snippet opts in with `appearance: base-select` on the `select` and `::picker(select)`, inside `@supports (appearance: base-select)`.
+- Customizable select is not Baseline yet: Chromium 135+, Safari 27+, and Firefox behind a flag.
+- The picker is a top-layer popover, matched only by `::picker(select)`; it inherits custom properties from the select.
+- Demo-only: two examples in a responsive grid, side by side at equal height when there is room and stacked on narrow screens; the first is plain markup, the second adds `selectedcontent` and icons.

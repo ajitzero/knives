@@ -1,10 +1,9 @@
 <div data-select-demo>
+	<!-- Plain select: just <select> + <option>, no <button>/<selectedcontent>.
+	     Works in every browser; supporting browsers restyle the picker too. -->
 	<div data-select-field>
-		<label for="theme-select">Default Select</label>
-		<select id="theme-select" name="theme">
-			<button>
-				<selectedcontent></selectedcontent>
-			</button>
+		<label for="theme-plain">Default Select</label>
+		<select id="theme-plain" name="theme-plain">
 			<option value="system">System</option>
 			<option value="light">Light</option>
 			<option value="dark" selected>Dark</option>
@@ -14,7 +13,7 @@
 	<!-- Icons variant: no checkmark, selection reads from the row background.
 	     Options take markup in the customizable-select era. -->
 	<div data-select-field data-select-icons>
-		<label for="theme-icons">Select with icon support</label>
+		<label for="theme-icons">Select with selectedcontent tag</label>
 		<select id="theme-icons" name="theme-icons">
 			<button>
 				<selectedcontent></selectedcontent>

@@ -3,8 +3,8 @@
 	 * Jump "@layer snippets.select" to skip demo-specific styles.
 	 */
 
-	/* Demo-only: two examples side by side once there is room, stacked on
-	   narrow screens; equal-height fields. In a page the layout comes from the
+	/* Demo-only: examples side by side once there is room, stacked on narrow
+	   screens; equal-height fields. In a page the layout comes from the
 	   surrounding markup. */
 	[data-select-demo] {
 		display: grid;
