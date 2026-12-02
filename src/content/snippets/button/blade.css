@@ -22,8 +22,7 @@
 
 		/* Icon-only: the SVG is the button's only element child. */
 		&:has(> svg:only-child) {
-			justify-content: center;
-			padding: var(--pico-form-element-spacing-vertical);
+			display: inline-block;
 		}
 	}
 }
