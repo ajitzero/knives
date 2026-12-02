@@ -52,7 +52,7 @@
 		select > button {
 			display: flex;
 			align-items: center;
-			gap: var(--knives-menu-gap);
+			gap: var(--knives-gap);
 			width: 100%;
 			margin: 0;
 			padding: 0;
@@ -71,7 +71,7 @@
 		selectedcontent {
 			display: inline-flex;
 			align-items: center;
-			gap: var(--knives-menu-gap);
+			gap: var(--knives-gap);
 		}
 
 		/* The browser draws a solid triangle from the icon's default content.
@@ -127,7 +127,7 @@
 		option {
 			display: flex;
 			align-items: center;
-			gap: var(--knives-menu-gap);
+			gap: var(--knives-gap);
 			padding: calc(var(--pico-form-element-spacing-vertical) * 0.5)
 				var(--pico-form-element-spacing-horizontal);
 			border-radius: var(--pico-border-radius);
@@ -180,12 +180,12 @@
 		select:has(option svg) option:not(:has(svg)) {
 			padding-inline-start: calc(
 				var(--pico-form-element-spacing-horizontal) + var(--knives-icon-size, 1rem) +
-					var(--knives-menu-gap)
+					var(--knives-gap)
 			);
 		}
 
 		select:has(option svg) selectedcontent:not(:has(svg)) {
-			padding-inline-start: calc(var(--knives-icon-size, 1rem) + var(--knives-menu-gap));
+			padding-inline-start: calc(var(--knives-icon-size, 1rem) + var(--knives-gap));
 		}
 	}
 

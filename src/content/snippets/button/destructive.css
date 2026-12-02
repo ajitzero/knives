@@ -58,7 +58,7 @@
 		&:has(> svg) {
 			display: inline-flex;
 			align-items: center;
-			gap: var(--knives-menu-gap);
+			gap: var(--knives-gap);
 			vertical-align: bottom;
 		}
 

@@ -15,7 +15,7 @@ An Astro site of Blades-based snippets, itself built and styled with Blades. The
 - `src/assets/styles.css` is the single CSS entry point, imported once from `BaseHead`. It imports Blades CSS (the **layered** build) plus one `src/assets/roles/*.css` file per concern.
 - Blades ships inside `@layer blades`; role files are unlayered, so site customizations win over the framework without needing `!important`.
 - The site-level styling scope is **`docs-`**: there is **no page-root class** for site styling (do not add one). Scope customizations with semantic element selectors and layout selectors anchored on the landmarks or structure they apply to — e.g. `body:has(> aside.docs-sidebar)`, `aside.docs-sidebar > hgroup`. Any site-level class must start with **`docs-`**; `docs-sidebar` is the only approved one so far.
-- **Custom properties must start with the `knives-` prefix** (e.g. `--knives-menu-gap`), keeping them clear of Blades' `--pico-*` / `--blades-*` tokens and of other snippets.
+- **Custom properties must start with the `knives-` prefix** (e.g. `--knives-gap`), keeping them clear of Blades' `--pico-*` / `--blades-*` tokens and of other snippets.
 - Prefer native CSS nesting for locality of descendant/state/responsive rules, preserving intended selector specificity.
 
 ## Styling a snippet

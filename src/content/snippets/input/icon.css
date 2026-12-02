@@ -44,15 +44,13 @@
 		/* Make room for the icon on the side that has one. */
 		> input:not(:first-child) {
 			padding-inline-start: calc(
-				var(--pico-form-element-spacing-horizontal) + var(--knives-icon-size) +
-					var(--knives-menu-gap)
+				var(--pico-form-element-spacing-horizontal) + var(--knives-icon-size) + var(--knives-gap)
 			);
 		}
 
 		> input:not(:last-child) {
 			padding-inline-end: calc(
-				var(--pico-form-element-spacing-horizontal) + var(--knives-icon-size) +
-					var(--knives-menu-gap)
+				var(--pico-form-element-spacing-horizontal) + var(--knives-icon-size) + var(--knives-gap)
 			);
 		}
 	}

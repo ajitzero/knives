@@ -57,7 +57,7 @@ export const generatedDefinitions: GeneratedDef[] = [
   },
   {
     "id": "knives.knives.menu-gap",
-    "name": "--knives-menu-gap",
+    "name": "--knives-gap",
     "source": "knives",
     "category": "Knives",
     "type": "length",
