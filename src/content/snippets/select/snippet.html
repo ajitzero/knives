@@ -56,18 +56,6 @@
 		</select>
 	</div>
 
-	<!-- Multiple select: the `multiple` attribute with size="1" keeps the
-	     control one row tall. -->
-	<div data-select-field>
-		<label for="fruit-multiple">Multi-select with <code>size="1"</code></label>
-		<select id="fruit-multiple" name="fruits" multiple size="1">
-			<option value="apple" selected>Apples</option>
-			<option value="banana">Bananas</option>
-			<option value="cherry">Cherries</option>
-			<option value="damson">Damsons</option>
-		</select>
-	</div>
-
 	<!-- Icons variant: no checkmark, selection reads from the row background.
 	     Options take markup in the customizable-select era. -->
 	<div data-select-field data-select-icons>
@@ -123,6 +111,29 @@
 				</svg>
 				Dark
 			</option>
+		</select>
+	</div>
+
+	<!-- Multiple select: the `multiple` attribute with size="1" keeps the
+	     control one row tall. -->
+	<div data-select-field>
+		<label for="fruit-multiple">Multi-select with <code>size="1"</code></label>
+		<select id="fruit-multiple" name="fruits" multiple size="1">
+			<option value="apple" selected>Apples</option>
+			<option value="banana" selected>Bananas</option>
+			<option value="cherry">Cherries</option>
+			<option value="damson">Damsons</option>
+		</select>
+	</div>
+
+	<!-- Same list with size="3": the listbox shows three rows at once. -->
+	<div data-select-field>
+		<label for="fruit-multiple-three">Multi-select with <code>size="3"</code></label>
+		<select id="fruit-multiple-three" name="fruits-three" multiple size="3">
+			<option value="apple" selected>Apples</option>
+			<option value="banana" selected>Bananas</option>
+			<option value="cherry">Cherries</option>
+			<option value="damson">Damsons</option>
 		</select>
 	</div>
 </div>

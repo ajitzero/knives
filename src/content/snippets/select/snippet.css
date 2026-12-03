@@ -22,10 +22,20 @@
 		display: flex;
 		flex-direction: column;
 
+		/* A listbox select reports a wide min-content width; without this the
+		   grid refuses to shrink and overflows narrow previews. */
+		min-inline-size: 0;
+
 		/* Keep the select on one line at the bottom of equal-height fields. */
 		> select {
 			margin-block-start: auto;
 			margin-block-end: 0;
+		}
+
+		/* A listbox is taller than the field around it, so a sibling select
+		   should not be pushed to the bottom of that row. */
+		&:has(> select[multiple]) > select {
+			margin-block-start: 0;
 		}
 	}
 }
@@ -44,6 +54,53 @@
 		select {
 			background-image: none;
 			padding-inline-end: var(--pico-form-element-spacing-horizontal);
+		}
+
+		/* A multiple select renders its own arrow and ignores `::picker-icon`,
+		   so the icon cannot be replaced. Make the select's colour transparent
+		   to hide that arrow, paint the text back with text-fill-color, then
+		   draw Blades' chevron as a background image like a classic select. */
+		select[multiple][size='1'] {
+			color: transparent;
+			-webkit-text-fill-color: var(--pico-form-element-color);
+			padding-inline-end: calc(
+				var(--pico-form-element-spacing-horizontal) + var(--knives-icon-size, 1rem) + 0.75rem
+			);
+			background-image: var(--pico-icon-chevron);
+			background-position: center right 0.75rem;
+			background-size: var(--knives-icon-size, 1rem) auto;
+			background-repeat: no-repeat;
+		}
+
+		[dir='rtl'] select[multiple][size='1'] {
+			background-position: center left 0.75rem;
+		}
+
+		/* A listbox takes its height from `size`, but Blades' form padding and
+		   the styled option rows mean fewer rows fit than the attribute asks
+		   for. Use the picker's inset, keep a hairline between rows, and size
+		   the box to exactly `size` rows plus the field's padding and border. */
+		select[multiple][size] {
+			--knives-listbox-gap: calc(var(--pico-spacing) * 0.1);
+
+			option + option {
+				margin-block-start: var(--knives-listbox-gap);
+			}
+		}
+		select[multiple][size]:not([size='1']) {
+			--knives-listbox-padding: calc(var(--pico-spacing) * 0.25);
+			--knives-listbox-gap: calc(var(--pico-spacing) * 0.1);
+
+			padding: var(--knives-listbox-padding);
+			block-size: calc(
+				attr(size type(<number>)) * (1lh + var(--pico-form-element-spacing-vertical)) +
+					(attr(size type(<number>)) - 1) * var(--knives-listbox-gap) + 2 *
+					(var(--knives-listbox-padding) + var(--pico-border-width))
+			);
+
+			option + option {
+				margin-block-start: var(--knives-listbox-gap);
+			}
 		}
 
 		/* The select's button is a real <button>, so it arrives with Blades'
@@ -163,6 +220,35 @@
 		/* Keep the native checkmark, repainted with the selection colour. */
 		option::checkmark {
 			color: var(--pico-primary);
+		}
+
+		/* A `multiple` select with `size="1"` forces its rows to
+		   `line-height: normal`, so they sit shorter than a single select's;
+		   restore Pico's row rhythm. Chromium also leaves the picker without
+		   a check glyph, so the next rules draw the same simple check a
+		   larger listbox shows. */
+		select[multiple][size='1'] option {
+			line-height: var(--pico-line-height);
+
+			/* The field restores its text with text-fill-color, which inherits;
+			   let each row paint with its own colour instead (disabled rows
+			   stay muted). */
+			-webkit-text-fill-color: currentColor;
+		}
+
+		/* Hidden rather than removed when unchecked, so every row keeps the
+		   mark's column and the labels stay aligned. Chromium shrinks this
+		   mark's box to the glyph's ink instead of the line box, which sits
+		   it off-centre in the row; give it the row's line height. */
+		select[multiple][size='1'] option::checkmark {
+			content: '✓' / '';
+			visibility: hidden;
+			block-size: 1lh;
+			-webkit-text-fill-color: var(--pico-primary);
+		}
+
+		select[multiple][size='1'] option:checked::checkmark {
+			visibility: visible;
 		}
 
 		/* Options can carry markup. Size icons like text, both in the row and

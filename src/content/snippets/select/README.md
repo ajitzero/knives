@@ -28,4 +28,6 @@ tag:
 ## Notes
 
 - The snippet opts in with `appearance: base-select` on the `select` and `::picker(select)`, inside `@supports (appearance: base-select)`.
+- A `multiple` select with `size="1"` shows the same simple checkmark as a larger listbox, in the Pico primary colour, instead of a checkbox. Its closed field also paints the Pico chevron as a background image, because a multiple select ignores `::picker-icon`.
+- A `multiple` select with a larger `size` uses the picker's inset, keeps a hairline gap between option rows, and is sized to show exactly that many rows.
 - The picker is a top-layer popover, matched only by `::picker(select)`; it inherits custom properties from the select.
