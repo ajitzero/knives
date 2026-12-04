@@ -1,0 +1,23 @@
+<div data-meter-demo>
+	<!-- Wrapped label: the meter is labelable, so it can sit inside the label. -->
+	<label>
+		Optimum
+		<small>82 / 100</small>
+		<meter min="0" max="100" low="25" high="75" optimum="100" value="82">82 / 100</meter>
+	</label>
+
+	<!-- Explicit label: the meter stays outside and is linked with for/id. -->
+	<p>
+		<label for="meter-suboptimum">Suboptimum <small>50 / 100</small></label>
+		<meter id="meter-suboptimum" min="0" max="100" low="25" high="75" optimum="100" value="50">
+			50 / 100
+		</meter>
+	</p>
+
+	<p>
+		<label for="meter-even-less-good">Even less good <small>12 / 100</small></label>
+		<meter id="meter-even-less-good" min="0" max="100" low="25" high="75" optimum="100" value="12">
+			12 / 100
+		</meter>
+	</p>
+</div>

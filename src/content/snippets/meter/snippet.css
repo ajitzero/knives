@@ -1,0 +1,78 @@
+@layer snippets.meter {
+	meter {
+		display: inline-block;
+		inline-size: 100%;
+		block-size: calc(var(--pico-spacing) * 0.5);
+		margin: 0;
+		border: 0;
+		border-radius: var(--pico-border-radius);
+		background: var(--pico-progress-background-color);
+		overflow: hidden;
+		vertical-align: baseline;
+		appearance: none;
+	}
+
+	/* Blink/WebKit: the meter's own background is the track, so the bar is
+	   only a clipping surface for the value pseudo-elements. */
+	meter::-webkit-meter-bar {
+		border: 0;
+		border-radius: inherit;
+		background: none;
+		box-shadow: none;
+	}
+
+	meter::-webkit-meter-optimum-value,
+	meter::-webkit-meter-suboptimum-value,
+	meter::-webkit-meter-even-less-good-value {
+		border: 0;
+		border-radius: inherit;
+		box-shadow: none;
+		transition: inline-size var(--pico-transition);
+	}
+
+	meter::-webkit-meter-optimum-value {
+		background: var(--pico-progress-color);
+	}
+
+	meter::-webkit-meter-suboptimum-value {
+		background: var(--pico-secondary);
+	}
+
+	meter::-webkit-meter-even-less-good-value {
+		background: var(--pico-form-element-invalid-border-color);
+	}
+
+	/* Firefox: the pseudo-element is the value bar and the meter itself is
+	   the track. The state is a pseudo-class on the meter. */
+	meter::-moz-meter-bar {
+		border: 0;
+		border-radius: inherit;
+		background: var(--pico-progress-color);
+		box-shadow: none;
+		transition: inline-size var(--pico-transition);
+	}
+
+	meter:-moz-meter-sub-optimum::-moz-meter-bar {
+		background: var(--pico-secondary);
+	}
+
+	meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+		background: var(--pico-form-element-invalid-border-color);
+	}
+}
+
+@layer snippets.meter.demo {
+	/**
+	 * Jump "@layer snippets.meter" to skip demo-specific styles.
+	 */
+
+	[data-meter-demo] {
+		display: grid;
+		gap: var(--pico-spacing);
+		inline-size: min(100%, 32rem);
+
+		> :is(label, p) {
+			margin: 0;
+		}
+	}
+}

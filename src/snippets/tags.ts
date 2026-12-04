@@ -7,6 +7,7 @@ export const snippetTagLabels = {
 	group: 'Group',
 	list: 'List',
 	tabs: 'Tabs',
+	visualization: 'Visualization',
 } as const satisfies Record<string, string>;
 
 export type SnippetTag = keyof typeof snippetTagLabels;
