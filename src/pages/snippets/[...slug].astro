@@ -144,80 +144,86 @@ for (const variant of sources.variants) {
 		<nav aria-label="Snippet pagination">
 			{previous ? (
 				<a href={`/snippets/${previous.id}/`} role="button">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						class="lucide lucide-chevron-left"
-					>
-						<path d="m15 18-6-6 6-6" />
-					</svg>
 					<span>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="lucide lucide-chevron-left"
+						>
+							<path d="m15 18-6-6 6-6" />
+						</svg>
 						<small>Previous</small>
-						<span>{previous.data.title}</span>
 					</span>
+					<span>{previous.data.title}</span>
 				</a>
 			) : (
 				<button disabled class="secondary" aria-label="No previous page, you are on the first page">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						class="lucide lucide-chevron-left"
-					>
-						<path d="m15 18-6-6 6-6" />
-					</svg>
+					<span>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="lucide lucide-chevron-left"
+						>
+							<path d="m15 18-6-6 6-6" />
+						</svg>
+						<small>Previous</small>
+					</span>
 				</button>
 			)}
 			{next ? (
 				<a href={`/snippets/${next.id}/`} role="button">
 					<span>
 						<small>Next</small>
-						<span>{next.data.title}</span>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="lucide lucide-chevron-right"
+						>
+							<path d="m9 18 6-6-6-6" />
+						</svg>
 					</span>
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						class="lucide lucide-chevron-right"
-					>
-						<path d="m9 18 6-6-6-6" />
-					</svg>
+					<span>{next.data.title}</span>
 				</a>
 			) : (
 				<button disabled class="secondary" aria-label="No next page, you are on the last page">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						class="lucide lucide-chevron-right"
-					>
-						<path d="m9 18 6-6-6-6" />
-					</svg>
+					<span>
+						<small>Next</small>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="lucide lucide-chevron-right"
+						>
+							<path d="m9 18 6-6-6-6" />
+						</svg>
+					</span>
 				</button>
 			)}
 		</nav>
@@ -225,22 +231,39 @@ for (const variant of sources.variants) {
 </BaseLayout>
 
 <style>
-	main > nav > :is(button, [role='button']) {
-		display: flex;
+	main > nav {
 		align-items: center;
 		gap: var(--knives-gap);
+	}
 
-		> svg {
+	main > nav > :is(button, [role='button']) {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: calc(var(--knives-gap) * 0.5);
+		text-align: end;
+
+		> span {
+			display: flex;
+			align-items: center;
+			gap: var(--knives-gap);
+			line-height: 1.25;
+		}
+
+		svg {
 			--icon-scale: 1.4;
 			width: calc(var(--knives-icon-size) * var(--icon-scale));
 			height: calc(var(--knives-icon-size) * var(--icon-scale));
 		}
+	}
 
-		> span {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			line-height: 1.25;
-		}
+	main > nav > :is(button, [role='button']):nth-child(2) {
+		align-items: flex-start;
+		text-align: start;
+	}
+
+	/* No snippet on one side: that control has a single row, so center it. */
+	main > nav > button:disabled {
+		align-items: center;
 	}
 </style>
