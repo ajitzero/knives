@@ -76,7 +76,7 @@ for (const variant of sources.variants) {
 							{VariantContent && <VariantContent />}
 							<DocsDemoPreview
 								title={`${snippet.data.title} - ${variant.label}`}
-								size={snippet.data.size}
+								size={variant.size ?? snippet.data.size}
 								placeItems={snippet.data.placeItems}
 								md={sources.md}
 								html={variant.html}
@@ -100,7 +100,7 @@ for (const variant of sources.variants) {
 							rtl
 							skipSources
 							title={`${snippet.data.title} - ${variant.label}`}
-							size={snippet.data.size}
+							size={variant.size ?? snippet.data.size}
 							placeItems={snippet.data.placeItems}
 							html={variant.html}
 							css={variant.css}

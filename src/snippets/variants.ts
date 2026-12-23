@@ -21,6 +21,8 @@ export const snippetVariantSchema = z.union([
 		id: variantIdSchema,
 		label: z.string().trim().min(1).optional(),
 		isNew: z.boolean().optional(),
+		/** Preview height in rem; falls back to the snippet's own `size`. */
+		size: z.number().positive().optional(),
 	}),
 ]);
 
@@ -31,6 +33,7 @@ export interface ResolvedSnippetVariant {
 	id: string;
 	label: string;
 	isNew: boolean;
+	size?: number;
 }
 
 export interface SnippetVariantResolution {
@@ -82,7 +85,7 @@ export function resolveSnippetVariants(
 	const seen = new Set<string>();
 
 	const variants = declared.map((entry) => {
-		const { id, label, isNew } = typeof entry === 'string' ? { id: entry } : entry;
+		const { id, label, isNew, size } = typeof entry === 'string' ? { id: entry } : entry;
 
 		if (seen.has(id)) {
 			throw new Error(
@@ -97,7 +100,7 @@ export function resolveSnippetVariants(
 			);
 		}
 
-		return { id, label: label ?? prettifyVariantLabel(id), isNew: isNew ?? false };
+		return { id, label: label ?? prettifyVariantLabel(id), isNew: isNew ?? false, size };
 	});
 
 	for (const stem of cssStems) {
