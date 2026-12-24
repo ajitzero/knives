@@ -1,0 +1,148 @@
+/*
+ * Prefix and suffix text.
+ * Inside a role="group"/role="search", a span before the input reads as a prefix and
+ * one after it as a suffix. The group draws one border around the whole field,
+ * so the parts join without hairlines.
+ */
+@layer snippets.input {
+	[role='group'],
+	[role='search'] {
+		/* Blades makes a group inline-flex; block-level keeps stacked fields on
+		   their own line instead of sharing one at wide widths. */
+		display: flex;
+		width: 100%;
+		max-width: 24rem;
+		border: var(--pico-border-width) solid var(--pico-form-element-border-color);
+		border-radius: var(--pico-border-radius);
+		background-color: var(--pico-form-element-background-color);
+
+		/* The group draws the field border, so carry Pico's validation colours on
+	     it instead of on the transparent input border. */
+		&:has(> input[aria-invalid='true']) {
+			border-color: var(--pico-form-element-invalid-border-color);
+		}
+
+		&:has(> input[aria-invalid='false']) {
+			border-color: var(--pico-form-element-valid-border-color);
+		}
+
+		/* Focus the whole field like a plain input: Pico's focus colour on the
+	     group border and ring, instead of Blades' border-coloured group ring. */
+		&:has(input:focus, select:focus) {
+			border-color: var(--pico-form-element-focus-color);
+			box-shadow: 0 0 0 var(--pico-border-width) var(--pico-form-element-focus-color);
+		}
+
+		&:has(> input[aria-invalid='true']:focus) {
+			border-color: var(--pico-form-element-invalid-active-border-color);
+			box-shadow: 0 0 0 var(--pico-border-width) var(--pico-form-element-invalid-focus-color);
+		}
+
+		&:has(> input[aria-invalid='false']:focus) {
+			border-color: var(--pico-form-element-valid-active-border-color);
+			box-shadow: 0 0 0 var(--pico-border-width) var(--pico-form-element-valid-focus-color);
+		}
+
+		> :not(:first-child) {
+			margin-inline-start: calc(var(--pico-border-width) * -1);
+		}
+
+		> span {
+			flex: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: calc(var(--pico-spacing) * 0.5);
+			padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
+			/* A one-character affix squares up instead of collapsing narrower. */
+			min-inline-size: calc(
+				1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 +
+					var(--pico-border-width) * 2
+			);
+			/* Muted color scheme is opinionated, meant to match the overall theme. */
+			color: var(--pico-muted-color);
+			white-space: nowrap;
+		}
+
+		/* An input between siblings starts flush against them on each side that has
+	     a neighbour. Only drop the end padding when there is no validation icon;
+	     Pico's reserve keeps long text clear of it. */
+		> input {
+			/* The parts carry no surface of their own. Transparent borders keep Pico's
+		     metrics, background-color (not the shorthand) leaves its validation icon
+		     intact, and the overlap below hides the seam between them. */
+			border: var(--pico-border-width) solid transparent;
+			border-radius: 0;
+			background-color: transparent;
+			box-shadow: none;
+
+			&:not(:first-child) {
+				padding-inline-start: 0;
+			}
+			&:has(+ :not(button)):not([aria-invalid]) {
+				/*&:not(:last-child):not([aria-invalid]) {*/
+				padding-inline-end: 0;
+			}
+
+			/* Pico insets the validation icon 0.75rem from the end. Next to a trailing
+	   		 span, the span's own padding is the only gap needed, so pin the icon flush
+			   to the field's end instead. */
+			&[aria-invalid]:has(+ :not(button)) {
+				&:dir(ltr) {
+					background-position: right center;
+				}
+				&:dir(rtl) {
+					background-position: left center;
+				}
+			}
+		}
+
+		/* TODO: Needs work. Conflicts with bdi, I think. */
+		&[dir='ltr'] {
+			> input {
+				&[aria-invalid]:has(+ :not(button)) {
+					background-position: right center;
+				}
+			}
+		}
+		&[dir='rtl'] {
+			> input {
+				&[aria-invalid]:has(+ :not(button)) {
+					background-position: left center;
+				}
+			}
+		}
+
+		/* TODO: should be backported into Blades */
+		+ small {
+			width: 100%;
+			margin-top: calc(var(--pico-spacing) * -0.75);
+			margin-bottom: var(--pico-spacing);
+			color: var(--pico-muted-color);
+			display: block;
+		}
+		&:has(> input[aria-invalid='true']) + small {
+			color: var(--pico-del-color);
+		}
+	}
+}
+
+@layer blades {
+	/* Pico's [aria-invalid] rule forces inline padding with !important. Its
+	   layer comes earlier, so important declarations in the snippet layer
+	   cannot override it; restate the flush start side here inside that layer.
+	   The end side keeps Pico's reserve for the validation icon. */
+	[role='group'],
+	[role='search'] {
+		> input[aria-invalid]:not(:first-child) {
+			padding-inline-start: 0 !important;
+		}
+	}
+}
+
+@layer snippets.input.demo {
+	svg.lucide {
+		width: var(--pico-spacing);
+		height: var(--pico-spacing);
+	}
+}

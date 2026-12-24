@@ -1,1 +1,0 @@
-The icons sit in the input's padding rather than beside it, so adding or removing one never shifts the text. Whichever side gets an icon also gets inline padding, and both are logical properties, so the input mirrors in RTL. The `<svg>` markup order picks the side: place it before the input for the start, after it for the end.

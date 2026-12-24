@@ -1,0 +1,180 @@
+<div>
+	<label>Span tag for text</label>
+	<div role="group">
+		<span>$</span>
+		<input type="text" inputmode="decimal" placeholder="0.00" aria-label="Amount" />
+		<span>USD</span>
+	</div>
+
+	<div role="group" dir="ltr">
+		<!-- Exception, so not supported in Knives/Blades -->
+		<span style="padding-inline-end: 0"><bdi>https://</bdi></span>
+		<input type="url" placeholder="example.com" aria-label="Website" />
+		<button data-tooltip="Demo-only: Does nothing.">Test</button>
+	</div>
+	<small class="rtl-only">Domain doesn't make sense in RTL</small>
+
+	<label>With SVG-based icons</label>
+	<div role="group">
+		<span>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="lucide lucide-search"
+				aria-hidden="true"
+			>
+				<circle cx="11" cy="11" r="8" />
+				<path d="m21 21-4.3-4.3" />
+			</svg>
+		</span>
+		<input type="text" placeholder="Search snippets" />
+		<span>Ctrl+K</span>
+	</div>
+
+	<div role="group">
+		<input type="email" placeholder="you@example.com" />
+		<span>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="lucide lucide-mail"
+				aria-hidden="true"
+			>
+				<rect width="20" height="16" x="2" y="4" rx="2" />
+				<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+			</svg>
+		</span>
+	</div>
+
+	<div role="group">
+		<span>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="lucide lucide-at-sign"
+				aria-hidden="true"
+			>
+				<circle cx="12" cy="12" r="4" />
+				<path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+			</svg>
+		</span>
+		<input type="text" placeholder="Username or email" />
+		<span>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="lucide lucide-circle-help"
+				aria-hidden="true"
+			>
+				<circle cx="12" cy="12" r="10" />
+				<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+				<path d="M12 17h.01" />
+			</svg>
+		</span>
+	</div>
+
+	<label>With text &amp; SVG-based icons</label>
+	<div role="group" dir="ltr">
+		<span style="padding-inline-end: 0">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="lucide lucide-globe"
+			>
+				<circle cx="12" cy="12" r="10" />
+				<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+				<path d="M2 12h20" />
+			</svg>
+			<bdi>https://</bdi>
+		</span>
+		<input type="url" placeholder="example.com" aria-label="Website" />
+	</div>
+
+	<div role="group" dir="ltr">
+		<input
+			type="text"
+			placeholder="yourname"
+			aria-label="Email handle"
+			style="text-align: end; padding-inline-end: 0 !important; background-position: 1rem center"
+		/>
+		<!-- Exception, so not supported in Knives/Blades -->
+		<span style="padding-inline-start: 0">
+			<bdi>@gmail.com</bdi>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="lucide lucide-lock"
+				aria-hidden="true"
+			>
+				<rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+				<path d="M7 11V7a5 5 0 0 1 10 0v4" />
+			</svg>
+		</span>
+	</div>
+
+	<fieldset>
+		<legend>Validation state</legend>
+		<input
+			type="radio"
+			name="validation-state"
+			id="validation-state-default"
+			value="default"
+			checked
+		/>
+		<label for="validation-state-default">Default</label>
+		<input type="radio" name="validation-state" id="validation-state-success" value="success" />
+		<label for="validation-state-success">Success</label>
+		<input type="radio" name="validation-state" id="validation-state-error" value="error" />
+		<label for="validation-state-error">Error</label>
+	</fieldset>
+	<fieldset>
+		<legend>Role type</legend>
+		<input type="radio" name="role-state" id="role-group" value="group" checked />
+		<label for="role-group">Group</label>
+		<input type="radio" name="role-state" id="role-search" value="search" />
+		<label for="role-search">Search</label>
+	</fieldset>
+	<small>Search role should be used sparingly.</small>
+</div>

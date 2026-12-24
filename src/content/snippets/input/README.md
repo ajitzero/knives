@@ -1,16 +1,13 @@
 ---
 title: Input
-description: Input variants opted into with data-input-icon - stock Blades inputs with no classes, an icon slot at either end, prefix/suffix text in a group, a native select or a pair of buttons joined to the input.
+description: Use spans within role "group"/"search" containers to enhance input fields with prefix/suffix text or icons, and native select & buttons.
 stage: alpha
 size: 24
 tag: [input]
 variants:
-  - id: blade
-    label: Pico (Default)
-  - id: icon
-    label: Icon
-  - id: prefix-suffix
-    label: Span Affix
+  - id: snippet
+    label: Group with Span
+    size: 56
   - id: select-affix
     label: Select Affix
   - id: button-affix
@@ -19,14 +16,7 @@ variants:
 
 ## Structure
 
-- Use a plain `<input>` for the default style. No classes or attributes are needed: it is the stock Blades (Pico) input.
-- Wrap the input in an element with `data-input-icon` to add icons at either end.
-- Place an `<svg>` before the input for the start icon, after it for the end icon, or one on each side. The icon side follows the markup order, so it mirrors in RTL.
-- Icons are decorative: mark them `aria-hidden="true"`. The input keeps its own visible or accessible label.
-- Icons sit in the input's padding and take no layout space; the input gains inline padding on the side that has an icon.
-- For a group of controls, put a `role="group"` element around the input and the elements beside it, then add `data-input-group`. Blades joins the border and radius across the group, so the parts read as one field.
-- Inside the group, a `span` before the input is a prefix and one after it is a suffix. The group draws one border around the field, so the parts are seamless.
-- A `select` works in the same slots: it hugs its longest option, keeps its native dropdown and chevron, and the input takes the remaining width. Picking another option changes the value, not the field width.
-- Add `data-input-group="flush"` to drop the padding between an affix and the input, so typing starts right at its edge.
-- Buttons work in the same slots too. The group draws one border and surface around every part, so the buttons join the field without a divider; use one before the input as a prefix, one after it as a suffix, or one on each side, like a number stepper.
-- Copy the CSS of the variant you want. The default variant has no CSS.
+- [x] Wrap a plain `<input>` with parent element having a `role="group"` or `role="search"`.
+- [x] Inside the group, a `span` before the input is a prefix and one after it is a suffix. If multiple items needs to added on either end, add them within the same `span` tag.
+- [ ] **Needs ractoring:** Works, but should be merged into the main snippet. A `select` keeps its native dropdown and chevron, adds a hover state, takes minimum required space.
+- [ ] Default buttons work already. "Ghost"/"bare" buttons may be sufficient for form color scheme.
