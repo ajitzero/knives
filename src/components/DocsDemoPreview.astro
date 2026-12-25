@@ -28,10 +28,14 @@ interface Props {
 	js?: string;
 	rtl?: boolean;
 	size?: number;
+	/** Optional snippet name. Available when there is more than one snippet. */
+	label?: string;
 	/** Any valid `place-items` value; controls where the demo sits in the iframe. */
 	placeItems?: string;
 	/** Hide the Sources accordion; sources show by default. */
 	skipSources?: boolean;
+	/** Show preview section within an accordion, like sources. */
+	preview?: 'show' | 'collapse' | 'expand';
 }
 
 const {
@@ -41,9 +45,11 @@ const {
 	html = '',
 	css = '',
 	js = '',
+	label = 'Preview',
 	rtl = false,
 	placeItems = 'center',
 	skipSources = false,
+	preview = 'show',
 } = Astro.props;
 const srcdoc = `<!doctype html>
 <html lang="en" style="height: 100%;" ${rtl ? 'dir="rtl"' : 'dir="ltr"'}>
@@ -94,18 +100,29 @@ const allSources: Source[] = [
 ];
 const sources = allSources.filter((source) => source.code !== '');
 const showSources = !skipSources && sources.length > 0;
+const isAccordion = preview === 'collapse' || preview === 'expand';
+const iframeProps = {
+	title: `${title} preview (${rtl ? 'RTL' : 'LTR'})`,
+	sandbox: 'allow-scripts',
+	loading: 'lazy' as const,
+	'data-docs-demo-frame': true,
+	srcdoc,
+	style: `height: ${size}rem;`,
+};
 ---
 
 <section class="docs-demo-preview" tabindex="0">
 	<div class={`docs-demo-preview__frame${showSources ? ' docs-demo-preview__frame--sources' : ''}`}>
-		{html && css && <iframe
-			title={`${title} preview (${rtl ? 'RTL' : 'LTR'})`}
-			sandbox="allow-scripts"
-			loading="lazy"
-			data-docs-demo-frame
-			srcdoc={srcdoc}
-			style={`height: ${size}rem;`}
-		></iframe>}
+		{html &&
+			css &&
+			(isAccordion ? (
+				<details open={preview === 'expand'}>
+					<summary>{label}</summary>
+					<iframe {...iframeProps}></iframe>
+				</details>
+			) : (
+				<iframe {...iframeProps}></iframe>
+			))}
 
 		{showSources && (
 			<details class="docs-demo-preview__sources">

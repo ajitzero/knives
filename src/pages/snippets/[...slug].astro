@@ -95,10 +95,11 @@ for (const variant of sources.variants) {
 				</p>
 				{sources.variants.map((variant) => (
 					<Fragment>
-						<h3 id={`${variant.id}-rtl`}>{variant.label}</h3>
 						<DocsDemoPreview
 							rtl
 							skipSources
+							label={variant.label}
+							preview="collapse"
 							title={`${snippet.data.title} - ${variant.label}`}
 							size={variant.size ?? snippet.data.size}
 							placeItems={snippet.data.placeItems}
@@ -131,6 +132,7 @@ for (const variant of sources.variants) {
 				<DocsDemoPreview
 					rtl
 					skipSources
+					preview="collapse"
 					title={snippet.data.title}
 					size={snippet.data.size}
 					placeItems={snippet.data.placeItems}
