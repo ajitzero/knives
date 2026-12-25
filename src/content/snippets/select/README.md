@@ -1,7 +1,7 @@
 ---
 title: Select
 description: A native select styled with Pico tokens - the field keeps Blades' form styling in every browser, and the drop-down is restyled where customizable select is supported.
-stage: 'stable'
+stage: 'not baseline'
 size: 40
 placeItems: 'center'
 tag:
@@ -10,8 +10,7 @@ tag:
 
 ## Supported
 
-- Plain `<select>` + `<option>` markup works in every browser, with no wrapper, class or extra attribute.
-- The field gets Blades' form styling everywhere, including focus ring and `:invalid` state.
+- Plain `<select>` + `<option>` markup works in every browser.
 - New features are gated behind CSS `@supports` as a progressive enhancement.
 
 ## Optional
