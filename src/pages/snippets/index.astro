@@ -2,9 +2,13 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { snippetStages } from '../../snippets/stages';
 
 const snippets = (await getCollection('snippets')).sort((a, b) =>
 	a.data.title.localeCompare(b.data.title),
+);
+const chunks = Array.from({ length: Math.ceil(snippets.length / 2) }, (_, i) =>
+	snippets.slice(i * 2, i * 2 + 2),
 );
 ---
 
@@ -16,20 +20,35 @@ const snippets = (await getCollection('snippets')).sort((a, b) =>
 		</hgroup>
 
 		{snippets.length > 0 ? (
-			<ul>
-				{snippets.map((snippet) => (
-					<li>
-						<article>
-							<hgroup>
-								<h3>
-									<a href={`/snippets/${snippet.id}/`}>{snippet.data.title}</a>
-								</h3>
-							</hgroup>
-							<p>{snippet.data.description}</p>
-						</article>
-					</li>
-				))}
-			</ul>
+			chunks.map((chunk, index) => (
+				<>
+					<div class="grid">
+						{chunk.map((snippet) => {
+							const stage = snippetStages[snippet.data.stage];
+							return (
+								<article>
+									<hgroup>
+										<h3>
+											<a href={`/snippets/${snippet.id}/`}>{snippet.data.title}</a>
+										</h3>
+										<p>
+											<small
+												class="docs-stage"
+												data-tooltip={stage.tooltip}
+												data-placement={stage.tooltip ? 'right' : undefined}
+											>
+												{stage.label}
+											</small>
+										</p>
+									</hgroup>
+									<p>{snippet.data.description}</p>
+								</article>
+							);
+						})}
+					</div>
+					{index + 1 !== chunks.length && <hr />}
+				</>
+			))
 		) : (
 			<p>No snippets yet.</p>
 		)}

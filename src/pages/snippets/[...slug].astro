@@ -63,6 +63,21 @@ for (const variant of sources.variants) {
 				</p>
 			)}
 		</hgroup>
+		{snippet.data.stage === 'dropped' && (
+			<blockquote>
+				<strong>This snippet is not recommended for serious projects.</strong>
+				<p>There is simply no HTML/CSS-only way to make this accessible.</p>
+				<footer>
+					<cite>
+						&mdash;{' '}
+						<a class="secondary" href="https://github.com/ajitzero">
+							@ajitzero
+						</a>
+						, Maintainer
+					</cite>
+				</footer>
+			</blockquote>
+		)}
 		<p>{snippet.data.description}</p>
 
 		{variantMode ? (
