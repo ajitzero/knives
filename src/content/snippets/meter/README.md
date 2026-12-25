@@ -1,7 +1,7 @@
 ---
 title: Meter
 description: The native meter element styled with Pico's sizing and accent colours, keeping its optimum, suboptimum and even-less-good states.
-stage: 'alpha'
+stage: 'not baseline'
 size: 20
 tag:
   - visualization
@@ -9,16 +9,12 @@ tag:
 
 ## Structure
 
-- Use a plain `<meter>` with `value`, `min` and `max`. No classes or attributes are required.
+- Use a plain `<meter>` with `value`, `min` and `max`. No classes or attributes required.
 - Use `low`, `high` and `optimum` to describe the range. The browser picks the optimum, suboptimum or even-less-good state from those values, and the snippet paints each state with a different Pico accent.
 - The text inside `<meter>` is fallback content for browsers without support. Modern browsers do not display it, so show the numeric value beside the bar as well.
 - Wrap the meter in a `<label>`, or use `<label for>` with an `id` on the meter, to give it an accessible name.
 - Set `optimum` near the end of the range when a high value is good (`optimum="100"`), or near the start when a low value is good (`optimum="0"`). The state colours follow the attribute, not the direction of the bar.
-
-## Styling
-
-- The bar mirrors Pico's `<progress>`: `--pico-progress-background-color` for the track, `--pico-progress-color` for the optimum fill, `calc(var(--pico-spacing) * 0.5)` for the height, and `--pico-border-radius`.
-- Suboptimum uses `--pico-secondary`; even-less-good uses `--pico-form-element-invalid-border-color`.
+- The bar mirrors Pico's `<progress>`. Suboptimum uses `--pico-secondary`; even-less-good uses `--pico-form-element-invalid-border-color`.
 - The value pseudo-elements use the `background` shorthand, not `background-color`: Chromium paints the native state colour as a background image, so a background colour alone leaves the native gradient visible.
 
 ## Limitations

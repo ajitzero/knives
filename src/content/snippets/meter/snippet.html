@@ -8,16 +8,20 @@
 
 	<!-- Explicit label: the meter stays outside and is linked with for/id. -->
 	<p>
-		<label for="meter-suboptimum">Suboptimum <small>50 / 100</small></label>
+		<label for="meter-suboptimum" class="flex">Suboptimum <span>50 / 100</span></label>
 		<meter id="meter-suboptimum" min="0" max="100" low="25" high="75" optimum="100" value="50">
 			50 / 100
 		</meter>
 	</p>
 
 	<p>
-		<label for="meter-even-less-good">Even less good <small>12 / 100</small></label>
+		<label for="meter-even-less-good" class="flex">Even less good <span>12%</span></label>
 		<meter id="meter-even-less-good" min="0" max="100" low="25" high="75" optimum="100" value="12">
 			12 / 100
 		</meter>
+		<small class="flex">
+			<span>Min. threshold: <strong>20</strong></span>
+			<span>Higher is better</span>
+		</small>
 	</p>
 </div>

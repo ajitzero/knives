@@ -7,3 +7,23 @@
 	--knives-icon-size: var(--knives-base);
 	--knives-gap: calc(var(--knives-base) * 0.5);
 }
+
+/**
+ * Role: layout utils
+ */
+
+.flex {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.5rem;
+	margin-block: 0;
+
+	&.tight {
+		justify-content: flex-start;
+	}
+
+	> * {
+		margin-block: 0;
+	}
+}
