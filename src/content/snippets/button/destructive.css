@@ -1,30 +1,46 @@
+/* copied from: bare.css */
+@layer snippets.buttons {
+	.bare:is(button, [role='button'], [type='submit'], [type='reset'], [type='button']) {
+		background: none;
+		border: none;
+		box-shadow: none;
+		color: inherit;
+		padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
+		border-radius: var(--pico-border-radius);
+
+		&:hover {
+			background: color-mix(in srgb, var(--pico-contrast) 5%, transparent);
+		}
+	}
+}
+
 /*
  * Destructive button.
- * Opt in with data-button-variant="destructive" on the button (or an anchor
- * with role="button"), or on a parent element to convert every button inside it.
+ * Opt in with class="destructive" on the button (or an anchor with
+ * role="button"), or on a parent element to convert every button inside it.
  */
 @layer snippets.buttons {
-	[data-button-variant='destructive']:is(
-		button,
-		[role='button'],
-		[type='submit'],
-		[type='reset'],
-		[type='button']
-	),
-	[data-button-variant='destructive']
-		:is(button, [role='button'], [type='submit'], [type='reset'], [type='button']) {
+	.destructive:is(button, [role='button'], [type='submit'], [type='reset'], [type='button']),
+	.destructive :is(button, [role='button'], [type='submit'], [type='reset'], [type='button']) {
 		--knives-button-destructive-background: light-dark(
 			var(--pico-form-element-invalid-active-border-color),
 			color-mix(in srgb, var(--pico-form-element-invalid-active-border-color) 85%, black)
 		);
-		background-color: var(--knives-button-destructive-background);
-		border-color: light-dark(
-			color-mix(in srgb, var(--pico-form-element-invalid-active-border-color) 75%, black),
-			color-mix(in srgb, var(--pico-form-element-invalid-active-border-color) 50%, black)
-		);
 
-		&:hover:not(.outline) {
-			background-color: color-mix(in srgb, var(--knives-button-destructive-background) 90%, white);
+		&:not(.outline):not(.bare) {
+			background-color: var(--knives-button-destructive-background);
+			border-color: light-dark(
+				color-mix(in srgb, var(--pico-form-element-invalid-active-border-color) 75%, black),
+				color-mix(in srgb, var(--pico-form-element-invalid-active-border-color) 50%, black)
+			);
+
+			&:hover {
+				background-color: color-mix(
+					in srgb,
+					var(--knives-button-destructive-background) 90%,
+					white
+				);
+			}
 		}
 
 		/* Destructive outline: red border and text on a transparent button. */
@@ -39,7 +55,16 @@
 			}
 		}
 
-		&:focus {
+		/* Destructive bare: red text only, keeping the bare button's background and border. */
+		&.bare {
+			color: var(--pico-form-element-invalid-border-color);
+
+			&:is(:hover, :active, :focus) {
+				color: var(--pico-form-element-invalid-active-border-color);
+			}
+		}
+
+		&:focus:not(.bare) {
 			box-shadow: 0 0 0 var(--pico-outline-width) var(--pico-form-element-invalid-focus-color);
 		}
 	}

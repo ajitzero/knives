@@ -1,18 +1,9 @@
 /*
  * Ghost button.
- * Opt in with data-button-variant="ghost" on the button (or an anchor with
- * role="button"), or on a parent element to convert every button inside it.
+ * Opt in with class="bare" directly on the button (or an anchor with role="button").
  */
 @layer snippets.buttons {
-	[data-button-variant='ghost']:is(
-		button,
-		[role='button'],
-		[type='submit'],
-		[type='reset'],
-		[type='button']
-	),
-	[data-button-variant='ghost']
-		:is(button, [role='button'], [type='submit'], [type='reset'], [type='button']) {
+	.bare:is(button, [role='button'], [type='submit'], [type='reset'], [type='button']) {
 		background: none;
 		border: none;
 		box-shadow: none;
