@@ -1,7 +1,7 @@
 ---
 title: Button
 description: Button variants opted into with plain classes - a plain <button> or an anchor with role="button", no framework classes.
-stage: alpha
+stage: stable
 size: 15
 tag: [button]
 variants:

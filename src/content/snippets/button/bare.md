@@ -1,1 +1,3 @@
-Use the ghost variant for low-priority actions, mainly toolbar buttons, where a filled button would draw too much attention.
+- Use the ghost variant for low-priority actions in places that already have their own background, like a card.
+- It suits toolbars of buttons, where filled buttons would draw too much attention.
+- In most other situations a link is better, since it has no background by default.
