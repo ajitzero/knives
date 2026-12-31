@@ -190,7 +190,6 @@
 				var(--pico-form-element-spacing-horizontal);
 			color: var(--pico-dropdown-color);
 			font-weight: var(--pico-font-weight);
-			cursor: pointer;
 
 			> span {
 				flex: 1;
@@ -261,10 +260,6 @@
 
 	:is(ul, menu)[popover][data-position='end span-start'] {
 		position-area: block-end span-inline-start;
-	}
-
-	:is(ul, menu)[popover][data-position='end span-end'] {
-		position-area: block-end span-inline-end;
 	}
 
 	/* A nested menu opens beside its trigger row, so it lines up with the

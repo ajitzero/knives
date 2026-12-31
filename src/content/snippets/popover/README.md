@@ -1,7 +1,7 @@
 ---
 title: Popover
 description: A dropdown menu opened declaratively using the Popover API, with no JavaScript or CSS classes.
-stage: 'alpha'
+stage: 'beta'
 size: 25
 placeItems: 'start center'
 tag:
