@@ -16,6 +16,12 @@
 		/* Stay centered but shifted a touch up, reserving a little extra space
 		   below so the picker opens downwards instead of flipping above. */
 		margin-block-end: calc(var(--pico-spacing) * 4);
+
+		> hgroup,
+		> fieldset {
+			grid-column: 1 / -1;
+			margin-block-end: 0;
+		}
 	}
 
 	[data-select-field] {
@@ -30,6 +36,13 @@
 		> select {
 			margin-block-start: auto;
 			margin-block-end: 0;
+		}
+
+		/* Pico colours a <small> sibling from the select's aria-invalid
+		   state; keep only the spacing local to the field. */
+		> small {
+			min-inline-size: 0;
+			margin-block: calc(var(--pico-spacing) * 0.25) 0;
 		}
 
 		/* A listbox is taller than the field around it, so a sibling select
@@ -290,5 +303,29 @@
 	[data-select-icons] option:checked svg,
 	[data-select-icons] option:not(:disabled):is(:hover, :focus) svg {
 		color: inherit;
+	}
+}
+
+@layer blades {
+	/* Pico reserves inline-end padding for validation icons on [aria-invalid]
+	   fields, but select never shows that icon. Keep the normal end padding
+	   instead of pushing the picker icon inward. */
+	select[aria-invalid]:not([type='checkbox']) {
+		padding-inline-end: var(--pico-form-element-spacing-horizontal) !important;
+	}
+
+	@supports (appearance: base-select) {
+		/* The size="1" multiple field draws its own chevron after its end
+		   padding, so keep the room for that icon. */
+		select[multiple][size='1'][aria-invalid] {
+			padding-inline-end: calc(
+				var(--pico-form-element-spacing-horizontal) + var(--knives-icon-size, 1rem) + 0.75rem
+			) !important;
+		}
+
+		/* Larger listboxes use their own inset padding on all sides. */
+		select[multiple][size]:not([size='1'])[aria-invalid] {
+			padding-inline: var(--knives-listbox-padding) !important;
+		}
 	}
 }
