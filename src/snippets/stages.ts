@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 
-const snippetStageIds = ['alpha', 'not baseline', 'stable', 'dropped'] as const;
+const snippetStageIds = ['alpha', 'beta', 'not baseline', 'stable', 'dropped'] as const;
 
 export type SnippetStage = (typeof snippetStageIds)[number];
 
@@ -24,6 +24,13 @@ export const snippetStages: Record<SnippetStage, SnippetStageMeta> = {
 		tooltip: 'Works, but early API. Subject to change when I get better ideas.',
 		badge: {
 			label: 'Alpha',
+		},
+	},
+	beta: {
+		label: 'Beta',
+		tooltip: 'Practically production-ready, but still needs testing in more scenarios.',
+		badge: {
+			label: 'Beta',
 		},
 	},
 	'not baseline': {
