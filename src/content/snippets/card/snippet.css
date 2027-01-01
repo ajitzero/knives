@@ -18,36 +18,25 @@
 
 @layer snippets.card {
 	article {
-		> header {
-			border-bottom: 0;
-
-			&:first-child {
-				border-bottom: var(--pico-border-width) solid var(--pico-muted-border-color);
-			}
-
-			/* Blades gives headings and hgroup a bottom margin, which offsets
-			 * the last item in the header against its padded box. */
-			> :last-child {
-				margin-bottom: 0;
-			}
+		> header > :last-child {
+			margin-bottom: 0;
 		}
 
-		> footer {
-			border-top: 0;
-
-			&:last-child {
-				border-top: var(--pico-border-width) solid var(--pico-muted-border-color);
-			}
-
-			> :last-child {
-				margin-bottom: 0;
-			}
+		> footer > :last-child {
+			margin-bottom: 0;
 		}
 
 		&.outline {
 			border: var(--pico-border-width) solid var(--pico-muted-border-color);
 			background: transparent;
 			box-shadow: none;
+
+			> header {
+				border-bottom: var(--pico-border-width) solid var(--pico-muted-border-color);
+			}
+			> footer {
+				border-top: var(--pico-border-width) solid var(--pico-muted-border-color);
+			}
 
 			> header,
 			> footer {
