@@ -1,0 +1,48 @@
+@layer snippets.card.demo {
+	/**
+	 * Jump "@layer snippets.card" to skip demo-specific styles.
+	 */
+
+	[data-card-demo] {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		align-items: start;
+		gap: var(--pico-spacing);
+		width: min(100%, 44rem);
+
+		> article {
+			margin-bottom: 0;
+		}
+	}
+}
+
+@layer snippets.card {
+	article {
+		> header {
+			border-bottom: 0;
+
+			&:first-child {
+				border-bottom: var(--pico-border-width) solid var(--pico-muted-border-color);
+			}
+		}
+
+		> footer {
+			border-top: 0;
+
+			&:last-child {
+				border-top: var(--pico-border-width) solid var(--pico-muted-border-color);
+			}
+		}
+
+		&.outline {
+			border: var(--pico-border-width) solid var(--pico-muted-border-color);
+			background: transparent;
+			box-shadow: none;
+
+			> header,
+			> footer {
+				background-color: transparent;
+			}
+		}
+	}
+}
