@@ -11,6 +11,17 @@
 	font-optical-sizing: auto;
 }
 
+/* Blades gives inline code, var, kbd and samp `display: inline-block` and
+ * `.375rem` padding, making the box taller than the line box and stretching
+ * any line containing it. Keep them inline so vertical padding doesn't affect
+ * line height, tighten the padding, and exclude `pre` descendants so fenced
+ * code blocks keep Blades' block layout. */
+:is(code, var, kbd, samp):not(pre *) {
+	display: inline;
+	padding-block: 0.125rem;
+	padding-inline: 0.25rem;
+}
+
 h1,
 h2,
 h3,
