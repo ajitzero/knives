@@ -24,6 +24,12 @@
 			&:first-child {
 				border-bottom: var(--pico-border-width) solid var(--pico-muted-border-color);
 			}
+
+			/* Blades gives headings and hgroup a bottom margin, which offsets
+			 * the last item in the header against its padded box. */
+			> :last-child {
+				margin-bottom: 0;
+			}
 		}
 
 		> footer {
@@ -31,6 +37,10 @@
 
 			&:last-child {
 				border-top: var(--pico-border-width) solid var(--pico-muted-border-color);
+			}
+
+			> :last-child {
+				margin-bottom: 0;
 			}
 		}
 

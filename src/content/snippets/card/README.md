@@ -13,3 +13,4 @@ tag: [card]
 - Put a `<header>` as the first child to add a bottom border above the content, and a `<footer>` as the last child to add a top border below it. In the default card they keep Pico's section background; the outline card makes both transparent.
 - A `<header>` that is not the first child or a `<footer>` that is not the last child gets no separator border.
 - The card keeps Pico's padding, and header/footer keep Pico's bleed margins (negative inline, plus negative top for a header and bottom for a footer) and inner padding, so the separator borders run edge to edge across the card.
+- The last element inside a `<header>` or `<footer>` has its bottom margin removed so its content stays vertically centred in the section - Blades' heading and `hgroup` margins would otherwise push a title toward the top.
