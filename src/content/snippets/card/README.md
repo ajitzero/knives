@@ -4,9 +4,6 @@ description: Pico's article card with an opt-in outline class for a border-only 
 stage: alpha
 size: 28
 tag: [card]
-variants:
-  - id: snippet
-    label: Default
 ---
 
 ## Structure
