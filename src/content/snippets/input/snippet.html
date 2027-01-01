@@ -2,9 +2,10 @@
 	<label>Span tag for text</label>
 	<div role="group">
 		<span>$</span>
-		<input type="text" inputmode="decimal" placeholder="0.00" aria-label="Amount" />
+		<input type="number" inputmode="decimal" step="0.01" placeholder="0.00" aria-label="Amount" />
 		<span>USD</span>
 	</div>
+	<small>Enter a valid amount.</small>
 
 	<div role="group" dir="ltr">
 		<!-- Exception, so not supported in Knives/Blades -->
@@ -59,6 +60,7 @@
 			</svg>
 		</span>
 	</div>
+	<small>Enter a valid email address.</small>
 
 	<div role="group">
 		<span>
@@ -100,6 +102,7 @@
 			</svg>
 		</span>
 	</div>
+	<small>Enter a valid username or email.</small>
 
 	<label>With text &amp; SVG-based icons</label>
 	<div role="group" dir="ltr">
@@ -153,6 +156,7 @@
 			</svg>
 		</span>
 	</div>
+	<small>Enter a valid email handle.</small>
 
 	<label>With select/option</label>
 	<div role="group" dir="ltr">
@@ -164,6 +168,7 @@
 			<option>.io</option>
 		</select>
 	</div>
+	<small>Enter a valid domain name.</small>
 	<small class="rtl-only">Domains read left to right</small>
 
 	<div role="group" dir="ltr">
