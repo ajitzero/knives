@@ -1,0 +1,23 @@
+/**
+ * Role: buttons
+ * Icon sizing and alignment for buttons, shared with the button snippet.
+ */
+
+:is(button, [role='button'], [type='submit'], [type='reset'], [type='button']) {
+	> svg {
+		width: var(--knives-icon-size);
+		height: var(--knives-icon-size);
+	}
+
+	&:has(> svg) {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--knives-gap);
+		vertical-align: bottom;
+	}
+
+	/* Icon-only: the SVG is the button's only element child. */
+	&:has(> svg:only-child) {
+		display: inline-block;
+	}
+}

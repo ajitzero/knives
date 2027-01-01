@@ -84,7 +84,8 @@ body:has(> aside.docs-sidebar) {
 			padding-inline: var(--pico-spacing);
 		}
 	}
-	> main :is(ul, ol) {
+	/* Content lists only: Pico's nav lists own their layout and spacing. */
+	> main :is(ul, ol):not(nav *) {
 		padding-inline-start: var(--pico-spacing);
 		/* Only the start side spills out for markers; keep the regular end inset. */
 		padding-inline-end: var(--docs-bleed);
