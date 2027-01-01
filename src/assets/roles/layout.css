@@ -86,10 +86,8 @@ body:has(> aside.docs-sidebar) {
 	}
 	/* Content lists only: Pico's nav lists own their layout and spacing. */
 	> main :is(ul, ol):not(nav *) {
-		padding-inline-start: var(--pico-spacing);
-		/* Only the start side spills out for markers; keep the regular end inset. */
 		padding-inline-end: var(--docs-bleed);
-		margin-block: calc(var(--pico-typography-spacing-vertical) * 0.5);
+		margin-block: calc(var(--pico-typography-spacing-vertical) * 0.25);
 	}
 
 	> main :is(ul, ol):has(article) {
