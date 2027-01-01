@@ -193,6 +193,12 @@
 			}
 		}
 
+		/* Pico spaces <hr> with the typography block margin, which leaves a
+		   separator too tall for the picker; tighten it to a quarter. */
+		select > hr {
+			margin-block: calc(var(--pico-typography-spacing-vertical) * 0.25);
+		}
+
 		/* Option rows take the form's spacing and the dropdown's text colour. */
 		option {
 			display: flex;
