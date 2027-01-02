@@ -9,13 +9,13 @@ const snippets = (await getCollection('snippets'))
 ---
 
 <aside id="snippet-links" class="docs-large-screen-only">
-	<p>
-		<a class="secondary" href="/snippets/">
-			All snippets
-		</a>
-	</p>
 	<nav aria-label="Snippets">
 		<ul>
+			<li>
+				<HeaderLink href="/snippets/" inactiveClass="secondary">
+					All snippets
+				</HeaderLink>
+			</li>
 			{snippets.map((snippet) => {
 				const badge = snippetStages[snippet.data.stage].badge;
 
