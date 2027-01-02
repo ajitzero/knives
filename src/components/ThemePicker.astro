@@ -1,32 +1,37 @@
 ---
+interface Props {
+	id: string;
+}
+
+const { id } = Astro.props;
 ---
 
 <button
 	type="button"
 	class="outline secondary"
-	popovertarget="theme-picker"
-	aria-controls="theme-picker"
+	popovertarget={id}
+	aria-controls={id}
 	data-theme-picker-trigger
 >
 	Theme
 </button>
 
-<ul id="theme-picker" popover aria-label="Color theme" data-theme-picker>
+<ul id={id} popover aria-label="Color theme" data-theme-picker>
 	<li>
 		<label>
-			<input type="radio" name="theme" value="system" checked />
+			<input type="radio" name={`theme-${id}`} value="system" checked />
 			<span>System</span>
 		</label>
 	</li>
 	<li>
 		<label>
-			<input type="radio" name="theme" value="light" />
+			<input type="radio" name={`theme-${id}`} value="light" />
 			<span>Light</span>
 		</label>
 	</li>
 	<li>
 		<label>
-			<input type="radio" name="theme" value="dark" />
+			<input type="radio" name={`theme-${id}`} value="dark" />
 			<span>Dark</span>
 		</label>
 	</li>
@@ -39,11 +44,9 @@
 </style>
 
 <script>
-	const picker = document.querySelector<HTMLElement>('[data-theme-picker]');
+	const pickers = [...document.querySelectorAll<HTMLElement>('[data-theme-picker]')];
 
-	if (picker) {
-		const radios = picker.querySelectorAll<HTMLInputElement>('input[name="theme"]');
-
+	if (pickers.length) {
 		const setTheme = (theme: string) => {
 			if (theme === 'light' || theme === 'dark') {
 				document.documentElement.dataset.theme = theme;
@@ -57,9 +60,11 @@
 		};
 
 		const syncRadios = (theme: string) => {
-			radios.forEach((radio) => {
-				radio.checked = radio.value === theme;
-			});
+			for (const picker of pickers) {
+				for (const radio of picker.querySelectorAll<HTMLInputElement>('input[type="radio"]')) {
+					radio.checked = radio.value === theme;
+				}
+			}
 		};
 
 		let savedTheme = 'system';
@@ -70,10 +75,13 @@
 
 		syncRadios(savedTheme);
 
-		picker.addEventListener('change', (event) => {
-			const input = event.target;
-			if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
-			setTheme(input.value);
-		});
+		for (const picker of pickers) {
+			picker.addEventListener('change', (event) => {
+				const input = event.target;
+				if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
+				setTheme(input.value);
+				syncRadios(input.value);
+			});
+		}
 	}
 </script>

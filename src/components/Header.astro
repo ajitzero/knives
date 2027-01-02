@@ -1,5 +1,6 @@
 ---
 import { SITE_TITLE, SITE_REPO_URL } from '../consts';
+import ThemeActions from './ThemeActions.astro';
 ---
 
 <header>
@@ -42,5 +43,11 @@ import { SITE_TITLE, SITE_REPO_URL } from '../consts';
 			Extended features & snippets
 			<br /> for Blades CSS.
 		</p>
+	</div>
+	<div>
+		<nav aria-label="Site">
+			<ul></ul>
+			<ThemeActions pickerId="theme-picker-header" />
+		</nav>
 	</div>
 </header>
