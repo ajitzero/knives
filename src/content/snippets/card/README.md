@@ -1,7 +1,7 @@
 ---
 title: Card
 description: Pico's article card with an opt-in outline class for a border-only card and edge-to-edge header and footer separators.
-stage: alpha
+stage: beta
 size: 28
 tag: [card]
 ---
