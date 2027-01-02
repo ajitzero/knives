@@ -47,6 +47,14 @@ body > main {
 
 		@media (min-width: 1100px) {
 			padding-inline: 0;
+			margin-inline: 0;
+		}
+	}
+	> #main-content > :is(ul, ol) {
+		padding-inline-end: var(--pico-spacing);
+
+		@media (min-width: 1100px) {
+			padding-inline-end: 0;
 		}
 	}
 
@@ -73,11 +81,12 @@ body > main {
 	   column). */
 	> :is(blockquote, table, .docs-demo-preview, pre, ul, ol),
 	> #main-content > :is(blockquote, table, .docs-demo-preview, pre, ul, ol) {
+		max-width: calc(var(--knives-content-width) + 2 * var(--knives-bleed));
 		margin-inline: auto;
-		max-width: var(--knives-content-width);
 
-		@media (width < 1100px) {
-			max-width: calc(var(--knives-content-width) + 2 * var(--knives-bleed));
+		@media (min-width: 1100px) {
+			margin-inline: 0;
+			max-width: var(--knives-content-width);
 		}
 	}
 
@@ -139,10 +148,8 @@ body > main {
 	}
 
 	body > main:has(> #main-content) > #main-content,
-	body > header > div,
 	body > footer > :not(dialog, [popover]) {
 		grid-column: 2;
 		min-width: 0;
-		padding-inline-end: var(--knives-gutter);
 	}
 }
