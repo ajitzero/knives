@@ -20,7 +20,7 @@ body > footer {
 
 /* Blades gives [role=group] a bottom margin; the theme toggle group lives in
    the footer nav and must align with the Customize button. */
-body > footer > nav#footer-links [role='group'] {
+body > footer > nav [role='group'] {
 	margin-bottom: 0;
 }
 

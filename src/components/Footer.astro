@@ -1,6 +1,5 @@
 ---
 import { SITE_AUTHOR, SITE_AUTHOR_URL, SITE_REPO_URL } from '../consts';
-import ThemeToggle from './ThemeToggle.astro';
 import CustomizerPanel from './CustomizerPanel.astro';
 
 const year = new Date().getFullYear();
@@ -10,10 +9,27 @@ const year = new Date().getFullYear();
 	<nav id="footer-links" aria-label="Site options">
 		<ul>
 			<li>
-				<ThemeToggle />
+				&copy; {year}{' '}
+				<a class="secondary" href={SITE_AUTHOR_URL}>
+					{SITE_AUTHOR}
+				</a>
 			</li>
 			<li>
+				<a class="secondary" href={SITE_REPO_URL}>
+					View Source
+				</a>
+			</li>
+			<li>
+				<a class="secondary" href={SITE_REPO_URL + '/blob/main/LICENSE'}>
+					MIT License
+				</a>
+			</li>
+		</ul>
+
+		<ul>
+			<li>
 				<button
+					class="secondary"
 					data-docs-open="docs-panel"
 					title="Open the theme customizer"
 					aria-haspopup="dialog"
@@ -39,15 +55,4 @@ const year = new Date().getFullYear();
 		</ul>
 	</nav>
 	<CustomizerPanel />
-	<p>
-		&copy; {year}{' '}
-		<a class="contrast" href={SITE_AUTHOR_URL}>
-			{SITE_AUTHOR}
-		</a>
-		.{' '}
-		<a class="contrast" href={SITE_REPO_URL + '/blob/main/LICENSE'}>
-			MIT
-		</a>
-		.
-	</p>
 </footer>
