@@ -14,21 +14,23 @@ const { title, description, updatedDate } = Astro.props;
 
 <BaseLayout title={`${title} | ${SITE_TITLE}`} description={description}>
 	<main>
-		<article>
-			<header>
-				<hgroup>
-					<h2>{title}</h2>
-					<p>{description}</p>
-				</hgroup>
-				{updatedDate && (
-					<p>
-						<small>
-							Last updated on <FormattedDate date={updatedDate} />
-						</small>
-					</p>
-				)}
-			</header>
-			<slot />
-		</article>
+		<div id="main-content">
+			<article>
+				<header>
+					<hgroup>
+						<h2>{title}</h2>
+						<p>{description}</p>
+					</hgroup>
+					{updatedDate && (
+						<p>
+							<small>
+								Last updated on <FormattedDate date={updatedDate} />
+							</small>
+						</p>
+					)}
+				</header>
+				<slot />
+			</article>
+		</div>
 	</main>
 </BaseLayout>

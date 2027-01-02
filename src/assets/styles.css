@@ -6,8 +6,8 @@
 @import '@sveti/blades/layout/landmarks';
 @import './roles/knives.css';
 @import './roles/buttons.css';
+@import './roles/header.css';
 @import './roles/layout.css';
-@import './roles/footer.css';
 @import './roles/a11y.css';
 @import './roles/code.css';
 @import './roles/tasks-list.css';

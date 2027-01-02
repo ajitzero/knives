@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, getEntry, render } from 'astro:content';
 import DocsDemoPreview from '../../components/DocsDemoPreview.astro';
+import SnippetLinks from '../../components/SnippetLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { snippetStages } from '../../snippets/stages';
 import { getSnippetSources } from '../../snippets/sources';
@@ -51,65 +52,66 @@ for (const variant of sources.variants) {
 
 <BaseLayout title={`${snippet.data.title} | ${SITE_TITLE}`} description={snippet.data.description}>
 	<main>
-		<hgroup>
-			<h2 id={snippet.id}>{snippet.data.title}</h2>
-			{snippet.data.stage !== 'stable' && (
-				<p
-					class="docs-stage"
-					data-tooltip={stage.tooltip}
-					data-placement={stage.tooltip ? 'right' : undefined}
-				>
-					{stage.label.toUpperCase()}
-				</p>
+		<SnippetLinks />
+		<div id="main-content">
+			<hgroup>
+				<h2 id={snippet.id}>{snippet.data.title}</h2>
+				{snippet.data.stage !== 'stable' && (
+					<p
+						class="docs-stage"
+						data-tooltip={stage.tooltip}
+						data-placement={stage.tooltip ? 'right' : undefined}
+					>
+						{stage.label.toUpperCase()}
+					</p>
+				)}
+			</hgroup>
+			{snippet.data.stage === 'dropped' && (
+				<blockquote>
+					<strong>This snippet is not recommended for serious projects.</strong>
+					<p>There is simply no HTML/CSS-only way to make this accessible.</p>
+					<footer>
+						<cite>
+							&mdash;{' '}
+							<a class="secondary" href="https://github.com/ajitzero">
+								@ajitzero
+							</a>
+							, Maintainer
+						</cite>
+					</footer>
+				</blockquote>
 			)}
-		</hgroup>
-		{snippet.data.stage === 'dropped' && (
-			<blockquote>
-				<strong>This snippet is not recommended for serious projects.</strong>
-				<p>There is simply no HTML/CSS-only way to make this accessible.</p>
-				<footer>
-					<cite>
-						&mdash;{' '}
-						<a class="secondary" href="https://github.com/ajitzero">
-							@ajitzero
-						</a>
-						, Maintainer
-					</cite>
-				</footer>
-			</blockquote>
-		)}
-		<p>{snippet.data.description}</p>
+			<p>{snippet.data.description}</p>
 
-		{variantMode ? (
-			<>
-				{sources.variants.map((variant) => {
-					const VariantContent = variantDocs.get(variant.id);
+			{variantMode ? (
+				<>
+					{sources.variants.map((variant) => {
+						const VariantContent = variantDocs.get(variant.id);
 
-					return (
-						<section aria-labelledby={variant.id}>
-							<h3 id={variant.id}>{variant.label}</h3>
-							{VariantContent && <VariantContent />}
-							<DocsDemoPreview
-								title={`${snippet.data.title} - ${variant.label}`}
-								size={variant.size ?? snippet.data.size}
-								placeItems={snippet.data.placeItems}
-								md={sources.md}
-								html={variant.html}
-								css={variant.css}
-								js={variant.js}
-							/>
-						</section>
-					);
-				})}
+						return (
+							<section aria-labelledby={variant.id}>
+								<h3 id={variant.id}>{variant.label}</h3>
+								{VariantContent && <VariantContent />}
+								<DocsDemoPreview
+									title={`${snippet.data.title} - ${variant.label}`}
+									size={variant.size ?? snippet.data.size}
+									placeItems={snippet.data.placeItems}
+									md={sources.md}
+									html={variant.html}
+									css={variant.css}
+									js={variant.js}
+								/>
+							</section>
+						);
+					})}
 
-				<Content />
+					<Content />
 
-				<h2 id="rtl">RTL</h2>
-				<p>
-					Add <code>dir="rtl"</code> to any parent element to apply the changes.
-				</p>
-				{sources.variants.map((variant) => (
-					<Fragment>
+					<h2 id="rtl">RTL</h2>
+					<p>
+						Add <code>dir="rtl"</code> to any parent element to apply the changes.
+					</p>
+					{sources.variants.map((variant) => (
 						<DocsDemoPreview
 							rtl
 							skipSources
@@ -122,141 +124,141 @@ for (const variant of sources.variants) {
 							css={variant.css}
 							js={variant.js}
 						/>
-					</Fragment>
-				))}
-			</>
-		) : (
-			<>
-				<h2 id="preview">Preview</h2>
-				<DocsDemoPreview
-					title={snippet.data.title}
-					size={snippet.data.size}
-					placeItems={snippet.data.placeItems}
-					md={sources.md}
-					html={sources.html}
-					css={sources.css}
-					js={sources.js}
-				/>
+					))}
+				</>
+			) : (
+				<>
+					<h2 id="preview">Preview</h2>
+					<DocsDemoPreview
+						title={snippet.data.title}
+						size={snippet.data.size}
+						placeItems={snippet.data.placeItems}
+						md={sources.md}
+						html={sources.html}
+						css={sources.css}
+						js={sources.js}
+					/>
 
-				<Content />
+					<Content />
 
-				<h2 id="rtl">RTL</h2>
-				<p>
-					Add <code>dir="rtl"</code> to any parent element to apply the changes.
-				</p>
-				<DocsDemoPreview
-					rtl
-					skipSources
-					preview="collapse"
-					title={snippet.data.title}
-					size={snippet.data.size}
-					placeItems={snippet.data.placeItems}
-					html={sources.html}
-					css={sources.css}
-					js={sources.js}
-				/>
-			</>
-		)}
+					<h2 id="rtl">RTL</h2>
+					<p>
+						Add <code>dir="rtl"</code> to any parent element to apply the changes.
+					</p>
+					<DocsDemoPreview
+						rtl
+						skipSources
+						preview="collapse"
+						title={snippet.data.title}
+						size={snippet.data.size}
+						placeItems={snippet.data.placeItems}
+						html={sources.html}
+						css={sources.css}
+						js={sources.js}
+					/>
+				</>
+			)}
 
-		<nav aria-label="Pagination">
-			<ul>
-				<li>
-					{previous ? (
-						<a
-							href={`/snippets/${previous.id}/`}
-							role="button"
-							class="secondary"
-							rel="prev"
-							aria-label={`Previous: ${previous.data.title}`}
-						>
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								width="24"
-								height="24"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								class="lucide lucide-chevron-left"
-								aria-hidden="true"
+			<nav aria-label="Pagination">
+				<ul>
+					<li>
+						{previous ? (
+							<a
+								href={`/snippets/${previous.id}/`}
+								role="button"
+								class="secondary"
+								rel="prev"
+								aria-label={`Previous: ${previous.data.title}`}
 							>
-								<path d="m15 18-6-6 6-6" />
-							</svg>{' '}
-							{previous.data.title}
-						</a>
-					) : (
-						<a href="/snippets/" role="button" class="secondary" aria-label="All snippets">
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								width="24"
-								height="24"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								class="lucide lucide-chevron-left"
-								aria-hidden="true"
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="lucide lucide-chevron-left"
+									aria-hidden="true"
+								>
+									<path d="m15 18-6-6 6-6" />
+								</svg>{' '}
+								{previous.data.title}
+							</a>
+						) : (
+							<a href="/snippets/" role="button" class="secondary" aria-label="All snippets">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="lucide lucide-chevron-left"
+									aria-hidden="true"
+								>
+									<path d="m15 18-6-6 6-6" />
+								</svg>{' '}
+								Snippets
+							</a>
+						)}
+					</li>
+				</ul>
+				<ul>
+					<li>
+						{next ? (
+							<a
+								href={`/snippets/${next.id}/`}
+								role="button"
+								class="secondary"
+								rel="next"
+								aria-label={`Next: ${next.data.title}`}
 							>
-								<path d="m15 18-6-6 6-6" />
-							</svg>{' '}
-							Snippets
-						</a>
-					)}
-				</li>
-			</ul>
-			<ul>
-				<li>
-					{next ? (
-						<a
-							href={`/snippets/${next.id}/`}
-							role="button"
-							class="secondary"
-							rel="next"
-							aria-label={`Next: ${next.data.title}`}
-						>
-							{next.data.title}{' '}
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								width="24"
-								height="24"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								class="lucide lucide-chevron-right"
-								aria-hidden="true"
-							>
-								<path d="m9 18 6-6-6-6" />
-							</svg>
-						</a>
-					) : (
-						<a href="/snippets/" role="button" class="secondary" aria-label="All snippets">
-							Snippets{' '}
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								width="24"
-								height="24"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								class="lucide lucide-chevron-right"
-								aria-hidden="true"
-							>
-								<path d="m9 18 6-6-6-6" />
-							</svg>
-						</a>
-					)}
-				</li>
-			</ul>
-		</nav>
+								{next.data.title}{' '}
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="lucide lucide-chevron-right"
+									aria-hidden="true"
+								>
+									<path d="m9 18 6-6-6-6" />
+								</svg>
+							</a>
+						) : (
+							<a href="/snippets/" role="button" class="secondary" aria-label="All snippets">
+								Snippets{' '}
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="lucide lucide-chevron-right"
+									aria-hidden="true"
+								>
+									<path d="m9 18 6-6-6-6" />
+								</svg>
+							</a>
+						)}
+					</li>
+				</ul>
+			</nav>
+		</div>
 	</main>
 </BaseLayout>

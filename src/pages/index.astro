@@ -9,18 +9,20 @@ const snippets = (await getCollection('snippets')).toSorted((a, b) =>
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<main class="container">
-		<h2>Snippets</h2>
-		{snippets.length > 0 ? (
-			<ul>
-				{snippets.map((snippet) => (
-					<li>
-						<a href={`/snippets/${snippet.id}/`}>{snippet.data.title}</a>
-					</li>
-				))}
-			</ul>
-		) : (
-			<p>No snippets yet.</p>
-		)}
+	<main>
+		<div id="main-content">
+			<h2>Snippets</h2>
+			{snippets.length > 0 ? (
+				<ul>
+					{snippets.map((snippet) => (
+						<li>
+							<a href={`/snippets/${snippet.id}/`}>{snippet.data.title}</a>
+						</li>
+					))}
+				</ul>
+			) : (
+				<p>No snippets yet.</p>
+			)}
+		</div>
 	</main>
 </BaseLayout>

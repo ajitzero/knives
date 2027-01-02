@@ -1,0 +1,34 @@
+/**
+ * Role: header
+ * Site header layout padding and site identity styling.
+ */
+
+body > header,
+body > footer {
+	padding-inline: var(--pico-spacing);
+}
+
+/* At the grid breakpoint the header and footer share the main cluster's
+   measure with no inline padding, so their columns line up with the aside and
+   content columns. */
+@media (min-width: 1100px) {
+	body > header,
+	body > footer {
+		padding-inline: 0;
+	}
+}
+
+/* Blades gives [role=group] a bottom margin; the theme toggle group lives in
+   the footer nav and must align with the Customize button. */
+body > footer > nav#footer-links [role='group'] {
+	margin-bottom: 0;
+}
+
+#site-header {
+	h1 {
+		font-size: 1.25rem;
+		font-weight: 600;
+		line-height: 1.4;
+		margin: 0;
+	}
+}

@@ -1,7 +1,7 @@
 /**
  * Role: stage
- * Snippet stage markers: the state line under a snippet title and the short
- * badge in the sidebar. Pico's `data-tooltip` supplies the hover message.
+ * Snippet stage markers: the state line under a snippet title. Pico's
+ * `data-tooltip` supplies the hover message.
  */
 
 /* The stage line is a block, so its tooltip underline would run across the
@@ -17,17 +17,4 @@
 	max-width: 10rem;
 	white-space: normal;
 	text-align: center;
-}
-
-/* Short state marker at the inline end of a sidebar row. */
-.docs-stage-badge {
-	flex: none;
-	padding: 0 calc(var(--pico-spacing) * 0.25);
-	border: var(--pico-border-width) solid var(--pico-muted-border-color);
-	border-radius: var(--pico-border-radius);
-	color: var(--pico-muted-color);
-	font-size: 0.7rem;
-	font-weight: 600;
-	line-height: 1.6;
-	letter-spacing: 0.02em;
 }
