@@ -2,7 +2,7 @@
 title: Select
 description: A native select styled with Pico tokens - the field keeps Blades' form styling in every browser, and the drop-down is restyled where customizable select is supported.
 stage: 'not baseline'
-size: 45
+size: 54
 placeItems: 'center'
 tag:
   - input

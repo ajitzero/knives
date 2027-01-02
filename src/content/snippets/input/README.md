@@ -7,7 +7,7 @@ tag: [input]
 variants:
   - id: snippet
     label: Group with Span
-    size: 64
+    size: 82
   - id: button-affix
     label: Button Affix
 ---

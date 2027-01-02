@@ -7,7 +7,7 @@ tag: [button]
 variants:
   - id: blade
     label: Pico (Default)
-    size: 24
+    size: 28
   - id: bare
     label: Ghost
   - id: destructive
