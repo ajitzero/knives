@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
 
 <footer>
 	<nav id="footer-links" aria-label="Site options">
-		<ul>
+		<ul class="docs-large-screen-only">
 			<li>
 				&copy; {year}{' '}
 				<a class="secondary" href={SITE_AUTHOR_URL}>
@@ -55,6 +55,21 @@ const year = new Date().getFullYear();
 					</svg>
 					<span>Customize</span>
 				</button>
+			</li>
+		</ul>
+	</nav>
+	<nav id="footer-links-mobile" class="docs-small-screen-only">
+		<ul>
+			<li>
+				&copy; {year}{' '}
+				<a class="secondary" href={SITE_AUTHOR_URL}>
+					{SITE_AUTHOR}
+				</a>
+			</li>
+			<li>
+				<a class="secondary" href={SITE_REPO_URL}>
+					View Source
+				</a>
 			</li>
 		</ul>
 	</nav>

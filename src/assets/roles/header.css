@@ -24,6 +24,15 @@ body > footer > nav [role='group'] {
 	margin-bottom: 0;
 }
 
+/* Below the grid breakpoint the footer nav's copyright links move below the
+   theme controls, so let the two groups wrap onto separate lines. */
+@media (width < 1100px) {
+	body > footer > nav {
+		flex-wrap: wrap;
+		row-gap: var(--pico-spacing);
+	}
+}
+
 #site-header {
 	h1 {
 		font-size: 1.25rem;
