@@ -1,5 +1,6 @@
 ---
 import { SITE_AUTHOR, SITE_AUTHOR_URL, SITE_REPO_URL } from '../consts';
+import ThemePicker from './ThemePicker.astro';
 import CustomizerPanel from './CustomizerPanel.astro';
 
 const year = new Date().getFullYear();
@@ -28,8 +29,11 @@ const year = new Date().getFullYear();
 
 		<ul>
 			<li>
+				<ThemePicker />
+			</li>
+			<li>
 				<button
-					class="secondary"
+					class="outline secondary"
 					data-docs-open="docs-panel"
 					title="Open the theme customizer"
 					aria-haspopup="dialog"

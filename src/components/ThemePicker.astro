@@ -1,0 +1,79 @@
+---
+---
+
+<button
+	type="button"
+	class="outline secondary"
+	popovertarget="theme-picker"
+	aria-controls="theme-picker"
+	data-theme-picker-trigger
+>
+	Theme
+</button>
+
+<ul id="theme-picker" popover aria-label="Color theme" data-theme-picker>
+	<li>
+		<label>
+			<input type="radio" name="theme" value="system" checked />
+			<span>System</span>
+		</label>
+	</li>
+	<li>
+		<label>
+			<input type="radio" name="theme" value="light" />
+			<span>Light</span>
+		</label>
+	</li>
+	<li>
+		<label>
+			<input type="radio" name="theme" value="dark" />
+			<span>Dark</span>
+		</label>
+	</li>
+</ul>
+
+<style>
+	[data-theme-picker] label {
+		margin-block-end: 0;
+	}
+</style>
+
+<script>
+	const picker = document.querySelector<HTMLElement>('[data-theme-picker]');
+
+	if (picker) {
+		const radios = picker.querySelectorAll<HTMLInputElement>('input[name="theme"]');
+
+		const setTheme = (theme: string) => {
+			if (theme === 'light' || theme === 'dark') {
+				document.documentElement.dataset.theme = theme;
+			} else {
+				document.documentElement.removeAttribute('data-theme');
+			}
+
+			try {
+				localStorage.setItem('knives-theme', theme);
+			} catch {}
+		};
+
+		const syncRadios = (theme: string) => {
+			radios.forEach((radio) => {
+				radio.checked = radio.value === theme;
+			});
+		};
+
+		let savedTheme = 'system';
+		try {
+			const storedTheme = localStorage.getItem('knives-theme');
+			if (storedTheme === 'light' || storedTheme === 'dark') savedTheme = storedTheme;
+		} catch {}
+
+		syncRadios(savedTheme);
+
+		picker.addEventListener('change', (event) => {
+			const input = event.target;
+			if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
+			setTheme(input.value);
+		});
+	}
+</script>
