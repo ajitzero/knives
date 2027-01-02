@@ -1,15 +1,23 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'a'>;
+interface Props extends HTMLAttributes<'a'> {
+	inactiveClass?: string;
+}
 
-const { href: maybeUrl, ...props } = Astro.props;
+const { href: maybeUrl, inactiveClass, class: className, ...props } = Astro.props;
 const href = typeof maybeUrl === 'string' ? maybeUrl : maybeUrl?.href || '/';
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
 const normalize = (path: string) => path.replace(/^\/+|\/+$/g, '') || '/';
 const isActive = normalize(href) === normalize(pathname);
+const classes = [className, isActive ? 'contrast' : inactiveClass].filter(Boolean);
 ---
 
-<a href={href} aria-current={isActive ? 'page' : undefined} {...props}>
+<a
+	href={href}
+	aria-current={isActive ? 'page' : undefined}
+	class={classes.length > 0 ? classes.join(' ') : undefined}
+	{...props}
+>
 	<slot />
 </a>

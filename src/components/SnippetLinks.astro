@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import { snippetStages } from '../snippets/stages';
+import HeaderLink from './HeaderLink.astro';
+
+const snippets = (await getCollection('snippets'))
+	.filter((snippet) => snippet.data.stage !== 'dropped')
+	.sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<aside id="snippet-links">
+	<p>
+		<a class="secondary" href="/snippets/">
+			All snippets
+		</a>
+	</p>
+	<nav aria-label="Snippets">
+		<ul>
+			{snippets.map((snippet) => {
+				const badge = snippetStages[snippet.data.stage].badge;
+
+				return (
+					<li>
+						<HeaderLink href={`/snippets/${snippet.id}/`} inactiveClass="secondary">
+							{snippet.data.title}
+							{badge && (
+								<>
+									&nbsp;
+									<small>
+										<mark>{badge.label}</mark>
+									</small>
+								</>
+							)}
+						</HeaderLink>
+					</li>
+				);
+			})}
+		</ul>
+	</nav>
+</aside>

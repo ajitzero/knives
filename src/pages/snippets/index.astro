@@ -1,56 +1,77 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SnippetGrid from '../../components/SnippetGrid.astro';
+import SnippetLinks from '../../components/SnippetLinks.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import { snippetStages } from '../../snippets/stages';
 
-const snippets = (await getCollection('snippets')).sort((a, b) =>
+const allSnippets = (await getCollection('snippets')).sort((a, b) =>
 	a.data.title.localeCompare(b.data.title),
 );
-const chunks = Array.from({ length: Math.ceil(snippets.length / 2) }, (_, i) =>
-	snippets.slice(i * 2, i * 2 + 2),
+const stableSnippets = allSnippets.filter((snippet) => snippet.data.stage === 'stable');
+const progressiveSnippets = allSnippets.filter((snippet) => snippet.data.stage === 'not baseline');
+const alphaBetaSnippets = allSnippets.filter(
+	(snippet) => snippet.data.stage === 'alpha' || snippet.data.stage === 'beta',
 );
+const droppedSnippets = allSnippets.filter((snippet) => snippet.data.stage === 'dropped');
+
+const sections = [
+	{
+		id: 'stable',
+		title: 'Stable',
+		description: snippetStages.stable.tooltip,
+		snippets: stableSnippets,
+		always: true,
+	},
+	{
+		id: 'progressive',
+		title: 'Progressive',
+		description: snippetStages['not baseline'].tooltip,
+		snippets: progressiveSnippets,
+		always: false,
+	},
+	{
+		id: 'alpha-beta',
+		title: 'Alpha and beta',
+		description: 'Works, but early API or still needs testing in more scenarios.',
+		snippets: alphaBetaSnippets,
+		always: false,
+	},
+	{
+		id: 'dropped-ideas',
+		title: 'Dropped ideas',
+		description: snippetStages.dropped.tooltip,
+		snippets: droppedSnippets,
+		always: false,
+	},
+];
 ---
 
 <BaseLayout title={`Snippets | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
 	<main>
-		<hgroup>
-			<h2 id="snippets">Snippets</h2>
-			<p>{snippets.length} snippets.</p>
-		</hgroup>
-
-		{snippets.length > 0 ? (
-			chunks.map((chunk, index) => (
-				<>
-					<div class="grid">
-						{chunk.map((snippet) => {
-							const stage = snippetStages[snippet.data.stage];
-							return (
-								<article>
-									<hgroup>
-										<h3>
-											<a href={`/snippets/${snippet.id}/`}>{snippet.data.title}</a>
-										</h3>
-										<p>
-											<small
-												class="docs-stage"
-												data-tooltip={stage.tooltip}
-												data-placement={stage.tooltip ? 'right' : undefined}
-											>
-												{stage.label}
-											</small>
-										</p>
-									</hgroup>
-									<p>{snippet.data.description}</p>
-								</article>
-							);
-						})}
-					</div>
-					{index + 1 !== chunks.length && <hr />}
-				</>
-			))
-		) : (
-			<p>No snippets yet.</p>
-		)}
+		<SnippetLinks />
+		<div id="main-content">
+			<hgroup>
+				<h2 id="snippets">Snippets</h2>
+				<p>Small HTML and CSS snippets that extend Blades, or recipes for common use cases.</p>
+			</hgroup>
+			{sections.map(
+				(section, index) =>
+					(section.always || section.snippets.length > 0) && (
+						<>
+							{index > 0 && <hr />}
+							<hgroup>
+								<h3 id={section.id}>{section.title}</h3>
+								<p>
+									{section.snippets.length} {section.snippets.length === 1 ? 'snippet' : 'snippets'}
+									. {section.description}
+								</p>
+							</hgroup>
+							<SnippetGrid snippets={section.snippets} />
+						</>
+					),
+			)}
+		</div>
 	</main>
 </BaseLayout>
