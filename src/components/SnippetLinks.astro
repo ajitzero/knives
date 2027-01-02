@@ -8,7 +8,7 @@ const snippets = (await getCollection('snippets'))
 	.sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 
-<aside id="snippet-links">
+<aside id="snippet-links" class="docs-large-screen-only">
 	<p>
 		<a class="secondary" href="/snippets/">
 			All snippets

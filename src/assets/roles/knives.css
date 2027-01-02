@@ -27,3 +27,15 @@
 		margin-block: 0;
 	}
 }
+
+.docs-large-screen-only {
+	@media (width < 1100px) {
+		display: none;
+	}
+}
+
+.docs-small-screen-only {
+	@media (width >= 1100px) {
+		display: none;
+	}
+}
